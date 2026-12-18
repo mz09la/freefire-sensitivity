@@ -271,6 +271,7 @@
          border-top:1px solid var(--line); padding-top:20px}
   footer a{color:var(--cyan); font-weight:700; text-decoration:none}
   footer a:hover{color:var(--fire2); text-decoration:underline}
+  #variantWrap[hidden]{display:none}
   .sr{position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0)}
   button,a,select,input{touch-action:manipulation; -webkit-tap-highlight-color:transparent}
   .hudnav a.active{color:#160a02; background:linear-gradient(120deg,var(--fire),var(--fire2)); border-color:var(--fire2)}
@@ -353,6 +354,8 @@
     .opts{display:grid; grid-template-columns:1fr 1fr; gap:9px}
     .opt{min-height:54px; padding:10px 10px; font-size:15.5px; line-height:1.35}
     #fingerOpts{grid-template-columns:repeat(3,1fr)}
+    #variantOpts{grid-template-columns:repeat(3,1fr)}
+    #variantOpts .opt:first-child{grid-column:1/-1}
     #styleOpts .opt:last-child{grid-column:1/-1}
     #wClassOpts{grid-template-columns:repeat(3,1fr)}
     #fixOpts .opt{font-size:14.5px}
@@ -452,7 +455,7 @@
   <!-- 1: phone + style -->
   <section id="calc">
     <div class="sec-head"><span class="step">1</span><h2 id="calcTitle">اختر هاتفك وأسلوب لعبك</h2></div>
-    <p class="sec-sub">اختر الشركة وبعدها موديل جهازك بالضبط، أو ابحث باسم الموديل على طول. الجهاز الضعيف والشاشة <span class="num">60Hz</span> يحتاجان حساسية أعلى لتعويض بطء الاستجابة، والجهاز القوي <span class="num">120Hz</span> يحتاج أقل حتى ما يطير الأيم فوق الرأس، وعشان كذا الأرقام تتغير من موديل لموديل.</p>
+    <p class="sec-sub">اختر الشركة وبعدها موديل جهازك بالضبط، أو ابحث باسم الموديل على طول. والآيفون موجود بكل أجياله وبكل نسخاته: <b>العادي والبرو والبرو ماكس</b> والبلس والميني وSE، اختر نوعك من الأزرار وتطلع لك موديلاته بس. الجهاز الضعيف والشاشة <span class="num">60Hz</span> يحتاجان حساسية أعلى لتعويض بطء الاستجابة، والجهاز القوي <span class="num">120Hz</span> يحتاج أقل حتى ما يطير الأيم فوق الرأس، وعشان كذا الأرقام تتغير من موديل لموديل.</p>
 
     <div class="card">
       <label class="fld" style="margin-top:0">جهازك</label>
@@ -467,8 +470,13 @@
         </div>
         <div>
           <label class="fld" for="modelSearch">ابحث عن موديلك</label>
-          <input type="search" id="modelSearch" placeholder="مثال: S23 أو آيفون 13 أو Note 13" aria-label="ابحث عن موديل جهازك" />
+          <input type="search" id="modelSearch" placeholder="مثال: آيفون 13 برو ماكس أو S23" aria-label="ابحث عن موديل جهازك" />
         </div>
+      </div>
+      <div id="variantWrap" hidden>
+        <label class="fld">نوع الآيفون</label>
+        <div class="opts" id="variantOpts" role="group" aria-label="نوع الآيفون: العادي أو البرو أو البرو ماكس"></div>
+        <p class="note" id="variantNote" style="margin-top:8px"></p>
       </div>
       <label class="fld" for="modelSel" id="modelLabel">موديل الهاتف</label>
       <select id="modelSel"></select>
@@ -629,12 +637,17 @@
   /* جميع الشركات وجميع إصدارات هواتفها وآيباداتها وتابلتاتها */
   var BRANDS = [
   {id:"apple", name:"آبل — آيفون وآيباد", apple:true, def:"iPhone 13", groups:[
-    grp("آيفون 7 و 8 و SE","old",43,"شاشة صغيرة 60Hz",["iPhone 7",["iPhone 7 Plus","old",46],["iPhone 8"],["iPhone 8 Plus","old",46],"iPhone SE (الجيل الثاني)","iPhone SE (الجيل الثالث)"]),
-    grp("آيفون X و 11","mid60",45,"60Hz",["iPhone X",["iPhone XR","mid60",47],"iPhone XS",["iPhone XS Max","mid60",48],["iPhone 11","mid60",47],"iPhone 11 Pro",["iPhone 11 Pro Max","mid60",48]]),
-    grp("آيفون 12 و 13","new60",46,"60Hz",[["iPhone 12 mini","new60",43],"iPhone 12","iPhone 12 Pro","iPhone 12 Pro Max",["iPhone 13 mini","new60",43],"iPhone 13",["iPhone 13 Pro","pro120",45],["iPhone 13 Pro Max","pro120",45]]),
-    grp("آيفون 14 و 15","new60",46,"60Hz",["iPhone 14","iPhone 14 Plus",["iPhone 14 Pro","pro120",45],["iPhone 14 Pro Max","pro120",45],"iPhone 15","iPhone 15 Plus",["iPhone 15 Pro","pro120",45],["iPhone 15 Pro Max","pro120",45]]),
-    grp("آيفون 16","new60",46,"60Hz",[["iPhone 16e","new60",45],"iPhone 16","iPhone 16 Plus",["iPhone 16 Pro","pro120",45],["iPhone 16 Pro Max","pro120",45]]),
-    grp("آيفون 17 و 18","flag",46,"120Hz ProMotion",["iPhone 17","iPhone Air",["iPhone 17 Pro","flag",45],["iPhone 17 Pro Max","flag",45],"iPhone 18",["iPhone 18 Pro","flag",45],["iPhone 18 Pro Max","flag",45]]),
+    grp("آيفون 6 و 6s — العادي والبلس","old",42,"شاشة صغيرة 60Hz",["iPhone 6",["iPhone 6 Plus","old",43],"iPhone 6s",["iPhone 6s Plus","old",43],["iPhone SE (الجيل الأول)","old",40]]),
+    grp("آيفون 7 و 8 — العادي والبلس وSE","old",43,"شاشة صغيرة 60Hz",["iPhone 7",["iPhone 7 Plus","old",44],"iPhone 8",["iPhone 8 Plus","old",44],"iPhone SE (الجيل الثاني)","iPhone SE (الجيل الثالث)"]),
+    grp("آيفون X — العادي والبرو والبرو ماكس","mid60",45,"60Hz",[["iPhone XR","mid60",47],"iPhone X",["iPhone XS","mid60",45,"60Hz — نسخة البرو"],["iPhone XS Max","mid60",46,"60Hz — نسخة البرو ماكس"]]),
+    grp("آيفون 11 — العادي والبرو والبرو ماكس","mid60",45,"60Hz",[["iPhone 11","mid60",47],"iPhone 11 Pro",["iPhone 11 Pro Max","mid60",46]]),
+    grp("آيفون 12 — العادي والميني والبرو والبرو ماكس","new60",46,"60Hz",[["iPhone 12 mini","new60",43],"iPhone 12","iPhone 12 Pro","iPhone 12 Pro Max"]),
+    grp("آيفون 13 — العادي والميني والبرو والبرو ماكس","new60",46,"60Hz",[["iPhone 13 mini","new60",43],"iPhone 13",["iPhone 13 Pro","pro120",45],["iPhone 13 Pro Max","pro120",45]]),
+    grp("آيفون 14 — العادي والبلس والبرو والبرو ماكس","new60",46,"60Hz",["iPhone 14","iPhone 14 Plus",["iPhone 14 Pro","pro120",45],["iPhone 14 Pro Max","pro120",45]]),
+    grp("آيفون 15 — العادي والبلس والبرو والبرو ماكس","new60",46,"60Hz",["iPhone 15","iPhone 15 Plus",["iPhone 15 Pro","pro120",45],["iPhone 15 Pro Max","pro120",45]]),
+    grp("آيفون 16 — العادي والبلس والبرو والبرو ماكس","new60",46,"60Hz",[["iPhone 16e","new60",45],"iPhone 16","iPhone 16 Plus",["iPhone 16 Pro","pro120",45],["iPhone 16 Pro Max","pro120",45]]),
+    grp("آيفون 17 — العادي والآير والبرو والبرو ماكس","flag",46,"120Hz ProMotion",[["iPhone 17e","new60",45,"60Hz"],"iPhone 17","iPhone Air",["iPhone 17 Pro","flag",45],["iPhone 17 Pro Max","flag",45]]),
+    grp("آيفون 18 — العادي والبرو والبرو ماكس","flag",46,"120Hz ProMotion",["iPhone 18",["iPhone 18 Pro","flag",45],["iPhone 18 Pro Max","flag",45]]),
     grp("آيباد الأساسي","tabOld",54,null,["iPad (الجيل الخامس)","iPad (الجيل السادس)","iPad (الجيل السابع)","iPad (الجيل الثامن)","iPad (الجيل التاسع)",["iPad (الجيل العاشر)","tab",52],["iPad (الجيل الحادي عشر A16)","tab",52]]),
     grp("آيباد Air","tabOld",52,null,["iPad Air 3",["iPad Air 4","tab"],["iPad Air 5 (M1)","tab"],["iPad Air 11 بوصة (M2)","tab"],["iPad Air 13 بوصة (M2)","tab",50],["iPad Air 11 بوصة (M3)","tab"],["iPad Air 13 بوصة (M3)","tab",50],["iPad Air 11 بوصة (M4)","tab"],["iPad Air 13 بوصة (M4)","tab",50]]),
     grp("آيباد mini","tabOld",48,null,["iPad mini 4","iPad mini 5",["iPad mini 6","tab",48],["iPad mini 7 (A17 Pro)","tab",48]]),
@@ -806,7 +819,7 @@
   ];
 
   var state = {
-    device:"phone",
+    device:"phone", variant:"all",
     phone:null, style:STYLES[1], finger:FINGERS[1],
     weapon:null, manual:[0,0,0,0,0,0], wClass:"الكل", hudF:3, fix:FIXES[0]
   };
@@ -846,6 +859,33 @@
   function deviceMatch(p){
     return state.device === "tablet" ? p.isTablet : !p.isTablet;
   }
+
+  /* نوع الآيفون: العادي / البرو / البرو ماكس / البلس / الميني / النسخ الخاصة */
+  var VARIANTS = [
+    {id:"all", name:"كل الآيفونات"},
+    {id:"normal", name:"العادي"},
+    {id:"pro", name:"برو"},
+    {id:"promax", name:"برو ماكس"},
+    {id:"plus", name:"بلس"},
+    {id:"mini", name:"ميني"},
+    {id:"special", name:"SE و e و Air"}
+  ];
+  function iphoneVariant(p){
+    var n = p.name;
+    if (/Pro Max/.test(n) || n === "iPhone XS Max") return "promax";
+    if (/Pro/.test(n) || n === "iPhone XS") return "pro";
+    if (/Plus/.test(n)) return "plus";
+    if (/mini/.test(n)) return "mini";
+    if (/SE|Air|\d+e$/.test(n)) return "special";
+    return "normal";
+  }
+  function variantActive(){
+    return state.variant !== "all" && state.device === "phone" && brandSel.value === "apple";
+  }
+  function variantMatch(p){
+    if (!variantActive()) return true;
+    return p.isApple && !p.isTablet && iphoneVariant(p) === state.variant;
+  }
   function modelsOf(b){ return b.flat.filter(deviceMatch); }
   function defaultFor(b){
     var list = modelsOf(b);
@@ -876,7 +916,11 @@
   }
 
   function fillModels(){
-    var q = modelSearch.value.trim().toLowerCase();
+    $("variantWrap").hidden = !(state.device === "phone" && brandSel.value === "apple");
+    var q = modelSearch.value.trim().toLowerCase()
+      .replace(/برو\s*ماكس/g, "pro max").replace(/برو/g, "pro")
+      .replace(/آيفون|ايفون/g, "iphone").replace(/آيباد|ايباد/g, "ipad")
+      .replace(/ميني/g, "mini").replace(/بلس/g, "plus");
     modelSel.innerHTML = "";
     var shown = 0;
     function addGroup(label, phones){
@@ -893,7 +937,7 @@
     if (q){
       BRANDS.forEach(function(b){
         addGroup(b.name, b.flat.filter(function(p){
-          return deviceMatch(p) &&
+          return deviceMatch(p) && variantMatch(p) &&
             (p.name + " " + p.brand + " " + p.group).toLowerCase().indexOf(q) !== -1;
         }));
       });
@@ -904,15 +948,23 @@
       }
     } else {
       var b = BRANDS.filter(function(x){ return x.id === brandSel.value; })[0];
-      if (b) b.groups.forEach(function(g){ addGroup(g[0], g[1].filter(deviceMatch)); });
+      if (b) b.groups.forEach(function(g){
+        addGroup(g[0], g[1].filter(function(p){ return deviceMatch(p) && variantMatch(p); }));
+      });
     }
     if (state.phone && modelSel.querySelector('option[value="' + state.phone.idx + '"]')){
       modelSel.value = state.phone.idx;
     }
     var total = ALL.filter(deviceMatch).length;
     var companies = BRANDS.filter(function(b){ return modelsOf(b).length; }).length - 1;
+    var vName = VARIANTS.filter(function(v){ return v.id === state.variant; })[0].name;
+    $("variantNote").textContent = state.variant === "all"
+      ? "كل أجيال الآيفون موجودة: العادي والبرو والبرو ماكس، وفوقها البلس والميني وSE. اضغط نوعك وتطلع لك موديلاته بس."
+      : "عرضنا لك آيفونات «" + vName + "» بس من كل الأجيال، واخترنا لك نفس جيل هاتفك الحالي إذا موجود.";
     $("modelCount").textContent = q
-      ? "لقينا " + shown + " موديل يطابق بحثك من كل الشركات."
+      ? "لقينا " + shown + " موديل يطابق بحثك" + (variantActive() ? " من آيفونات «" + vName + "»." : " من كل الشركات.")
+      : variantActive()
+        ? "عندنا " + shown + " آيفون «" + vName + "» من كل الأجيال، اختر جيلك من القائمة فوق."
       : (state.device === "tablet"
           ? "عندنا " + total + " آيباد وتابلت من " + companies + " شركة بكل إصداراتها، وإذا جهازك مو موجود اختر «شركة ثانية / حسب الرام»."
           : "عندنا " + total + " هاتف من " + companies + " شركة بكل إصداراتها، وإذا هاتفك مو موجود اختر «شركة ثانية / حسب الرام».");
@@ -934,6 +986,39 @@
     if (modelSel.value === "") return;
     pickPhone(ALL[+modelSel.value]);
     fillModels();
+  });
+
+  /* أزرار نوع الآيفون: العادي / البرو / البرو ماكس... */
+  function iphoneGen(p){
+    var m = p.name.match(/^iPhone (\d+)/);
+    if (m) return m[1];
+    if (/^iPhone X/.test(p.name)) return "X";
+    return "";
+  }
+  var variantOpts = $("variantOpts");
+  VARIANTS.forEach(function(v){
+    var b = document.createElement("button");
+    b.type = "button"; b.className = "opt"; b.textContent = v.name;
+    b.setAttribute("aria-pressed", v.id === state.variant ? "true" : "false");
+    b.addEventListener("click", function(){
+      state.variant = v.id;
+      Array.prototype.forEach.call(variantOpts.children, function(x){
+        x.setAttribute("aria-pressed", x === b ? "true" : "false");
+      });
+      modelSearch.value = "";
+      if (v.id !== "all" && state.phone && iphoneVariant(state.phone) !== v.id){
+        var cands = ALL.filter(function(p){
+          return p.isApple && !p.isTablet && iphoneVariant(p) === v.id;
+        });
+        var gen = iphoneGen(state.phone);
+        var pick = cands.filter(function(p){ return gen && iphoneGen(p) === gen; })[0]
+          || cands.filter(function(p){ return iphoneGen(p) === "13"; })[0]
+          || cands[0];
+        if (pick){ state.phone = pick; state.manual = [0,0,0,0,0,0]; }
+      }
+      fillModels(); render();
+    });
+    variantOpts.appendChild(b);
   });
 
   state.phone = ALL.filter(function(p){ return p.name === "iPhone 13"; })[0];
@@ -1156,7 +1241,7 @@
     $("modelLabel").textContent = tablet ? "موديل الآيباد / التابلت" : "موديل الهاتف";
     modelSearch.placeholder = tablet
       ? "مثال: آيباد برو أو Tab S9 أو Pad 6"
-      : "مثال: S23 أو آيفون 13 أو Note 13";
+      : "مثال: آيفون 13 برو ماكس أو S23";
     modelSearch.value = "";
     if (!state.phone || !deviceMatch(state.phone)){
       var b = state.phone
