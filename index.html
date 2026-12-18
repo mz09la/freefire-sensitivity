@@ -786,9 +786,10 @@
 
   function copyText(text, btn, doneLabel){
     function done(){
-      var old = btn.textContent;
+      if (!btn.dataset.label) btn.dataset.label = btn.textContent;
       btn.textContent = doneLabel; btn.classList.add("done");
-      setTimeout(function(){ btn.textContent = old; btn.classList.remove("done"); }, 1600);
+      clearTimeout(btn._copyTimer);
+      btn._copyTimer = setTimeout(function(){ btn.textContent = btn.dataset.label; btn.classList.remove("done"); }, 1600);
     }
     if (navigator.clipboard && navigator.clipboard.writeText){
       navigator.clipboard.writeText(text).then(done, function(){ fallback(); });
@@ -900,7 +901,7 @@
         "<h3>" + h.name + "</h3><p>" + h.desc + "</p>" +
         '<div class="code"><code>' + h.code + '</code><button class="copy">انسخ</button></div>';
       card.querySelector(".copy").addEventListener("click", function(){
-        copyText(h.code, this, "تم ✓");
+        copyText(h.code, this, "اننسخ");
       });
       grid.appendChild(card);
     });
