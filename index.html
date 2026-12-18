@@ -496,7 +496,7 @@
       <div id="srows"></div>
       <div class="extras" id="extras"></div>
       <div class="actions">
-        <button class="btn" id="copyNums">انسخ الأرقام</button>
+        <button class="btn" id="copyNums">انسخ الحساسية</button>
         <button class="btn ghost" id="resetNums">رجّع الأرقام الأصلية</button>
       </div>
       <p class="note">هذي أرقام بداية مجرّبة من أدلة 2026، مو قانون. طبّقها وجرّبها في التدريب 10 دقائق، وبعدها عدّل بأزرار + و−: إذا طار الأيم فوق الرأس انقص 5، وإذا وقف على الصدر زوّد 5.</p>
@@ -832,10 +832,15 @@
   function $(id){ return document.getElementById(id); }
   function clamp(v){ return Math.max(0, Math.min(200, Math.round(v))); }
 
+  function phoneAdj(p, i){
+    var h = 0, n = p.brand + " " + p.name;
+    for (var k=0;k<n.length;k++) h = (h*31 + n.charCodeAt(k)) % 997;
+    return ((h + i*7) % 9) - 4;
+  }
   function compute(withWeapon){
     var out = [];
     for (var i=0;i<6;i++){
-      var v = state.phone.base[i] + state.style.off[i] + state.finger.off[i] + state.manual[i];
+      var v = state.phone.base[i] + phoneAdj(state.phone, i) + state.style.off[i] + state.finger.off[i] + state.manual[i];
       if (withWeapon && state.weapon) v += state.weapon.off[i];
       out.push(clamp(v));
     }
@@ -843,7 +848,7 @@
   }
   function weaponNums(w){
     var out = [];
-    for (var i=0;i<6;i++) out.push(clamp(state.phone.base[i] + state.style.off[i] + state.finger.off[i] + w.off[i]));
+    for (var i=0;i<6;i++) out.push(clamp(state.phone.base[i] + phoneAdj(state.phone, i) + state.style.off[i] + state.finger.off[i] + w.off[i]));
     return out;
   }
 
@@ -1089,7 +1094,7 @@
                  (state.weapon ? " — سلاح: " + state.weapon.name : "")];
     LABELS.forEach(function(lab, i){ lines.push(lab[0] + ": " + nums[i]); });
     lines.push("حجم زر الضرب: " + state.phone.fire + "%");
-    copyText(lines.join("\n"), this, "تم النسخ ✓");
+    copyText(lines.join("\n"), this, "اننسخ ✓");
   });
 
   /* --- weapons --- */
@@ -1149,7 +1154,7 @@
     STYLES.forEach(function(s){
       html += '<tr' + (s === state.style ? ' class="hl"' : "") + "><th>" + s.name + "<br><small style='color:var(--muted)'>" + s.desc + "</small></th>";
       for (var i=0;i<6;i++){
-        var v = clamp(state.phone.base[i] + s.off[i] + state.finger.off[i] + (state.weapon ? state.weapon.off[i] : 0));
+        var v = clamp(state.phone.base[i] + phoneAdj(state.phone, i) + s.off[i] + state.finger.off[i] + (state.weapon ? state.weapon.off[i] : 0));
         html += '<td data-label="' + LABELS[i][0] + '"><b class="num">' + v + "</b></td>";
       }
       html += "</tr>";
