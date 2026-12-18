@@ -313,17 +313,13 @@
   <!-- 1: phone + style -->
   <section id="calc">
     <div class="sec-head"><span class="step">1</span><h2>اختر هاتفك وأسلوب لعبك</h2></div>
-    <p class="sec-sub">اختر الشركة وبعدها موديل هاتفك أو آيبادك بالضبط — عندنا جميع الشركات وجميع إصدارات هواتفها وآيباداتها وتابلتاتها، أو ابحث باسم الموديل على طول. الهاتف الضعيف والشاشة <span class="num">60Hz</span> يحتاجان حساسية أعلى لتعويض بطء الاستجابة، والهاتف القوي <span class="num">120Hz</span> يحتاج أقل حتى ما يطير الأيم فوق الرأس، وعشان كذا الأرقام تتغير من موديل لموديل.</p>
+    <p class="sec-sub">اختر الشركة وبعدها موديل هاتفك أو آيبادك بالضبط — عندنا جميع الشركات وجميع إصدارات هواتفها وآيباداتها وتابلتاتها. الهاتف الضعيف والشاشة <span class="num">60Hz</span> يحتاجان حساسية أعلى لتعويض بطء الاستجابة، والهاتف القوي <span class="num">120Hz</span> يحتاج أقل حتى ما يطير الأيم فوق الرأس، وعشان كذا الأرقام تتغير من موديل لموديل.</p>
 
     <div class="card">
       <div class="grid2">
         <div>
           <label class="fld" for="brandSel">الشركة</label>
           <select id="brandSel"></select>
-        </div>
-        <div>
-          <label class="fld" for="modelSearch">ابحث عن موديلك</label>
-          <input type="search" id="modelSearch" placeholder="مثال: S23 أو آيباد برو أو Note 13" aria-label="ابحث عن موديل الهاتف أو الآيباد" />
         </div>
       </div>
       <label class="fld" for="modelSel">موديل الهاتف / الآيباد / التابلت</label>
@@ -685,7 +681,7 @@
   }
 
   /* --- company + model pickers --- */
-  var brandSel = $("brandSel"), modelSel = $("modelSel"), modelSearch = $("modelSearch");
+  var brandSel = $("brandSel"), modelSel = $("modelSel");
   var ALL = [];
   BRANDS.forEach(function(b){
     var o = document.createElement("option");
@@ -707,7 +703,6 @@
   }
 
   function fillModels(){
-    var q = modelSearch.value.trim().toLowerCase();
     modelSel.innerHTML = "";
     var shown = 0;
     function addGroup(label, phones){
@@ -716,32 +711,17 @@
       phones.forEach(function(p){
         var o = document.createElement("option");
         o.value = p.idx;
-        o.textContent = (q ? p.brand.split(" — ")[0] + " " : "") + p.name + " — " + p.note;
+        o.textContent = p.name + " — " + p.note;
         og.appendChild(o); shown++;
       });
       modelSel.appendChild(og);
     }
-    if (q){
-      BRANDS.forEach(function(b){
-        addGroup(b.name, b.flat.filter(function(p){
-          return (p.name + " " + p.brand + " " + p.group).toLowerCase().indexOf(q) !== -1;
-        }));
-      });
-      if (!shown){
-        var o = document.createElement("option");
-        o.value = ""; o.textContent = "ما لقينا موديل بهذا الاسم — امسح البحث واختر من القائمة";
-        modelSel.appendChild(o);
-      }
-    } else {
-      var b = BRANDS.filter(function(x){ return x.id === brandSel.value; })[0];
-      b.groups.forEach(function(g){ addGroup(g[0], g[1]); });
-    }
+    var b = BRANDS.filter(function(x){ return x.id === brandSel.value; })[0];
+    b.groups.forEach(function(g){ addGroup(g[0], g[1]); });
     if (state.phone && modelSel.querySelector('option[value="' + state.phone.idx + '"]')){
       modelSel.value = state.phone.idx;
     }
-    $("modelCount").textContent = q
-      ? "لقينا " + shown + " موديل يطابق بحثك من كل الشركات."
-      : "عندنا " + ALL.length + " موديل من " + (BRANDS.length - 1) + " شركة — هواتف وآيبادات وتابلتات بكل إصداراتها، وإذا شركتك مو موجودة اختر «شركة ثانية / حسب الرام».";
+    $("modelCount").textContent = "عندنا " + ALL.length + " موديل من " + (BRANDS.length - 1) + " شركة — هواتف وآيبادات وتابلتات بكل إصداراتها، وإذا شركتك مو موجودة اختر «شركة ثانية / حسب الرام».";
   }
 
   function pickPhone(p){
@@ -750,13 +730,11 @@
     render();
   }
   brandSel.addEventListener("change", function(){
-    modelSearch.value = "";
     var b = BRANDS.filter(function(x){ return x.id === brandSel.value; })[0];
     var def = b.flat.filter(function(p){ return p.name === b.def; })[0] || b.flat[0];
     state.phone = def; state.manual = [0,0,0,0,0,0];
     fillModels(); render();
   });
-  modelSearch.addEventListener("input", fillModels);
   modelSel.addEventListener("change", function(){
     if (modelSel.value === "") return;
     pickPhone(ALL[+modelSel.value]);
