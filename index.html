@@ -275,6 +275,57 @@
   @media (prefers-reduced-motion: reduce){
     *{animation:none!important; transition:none!important; scroll-behavior:auto!important}
   }
+
+  /* ---------- Taste refinement: calmer, consistent, professional ---------- */
+  :root{
+    --bg:#070a12; --panel:#0d1322; --panel2:#101827; --panel3:#141f33;
+    --muted:#9fb0cc; --line:#1d2942; --line2:#2a3a5c;
+    --shadow:0 10px 30px rgba(0,0,0,.42);
+    --r:14px; --r-sm:10px;
+  }
+  body{font-size:16.5px; line-height:1.7; letter-spacing:.002em;
+    background:
+      radial-gradient(900px 480px at 85% -120px, rgba(255,90,31,.10), transparent 60%),
+      radial-gradient(820px 520px at 8% 12%, rgba(34,230,238,.06), transparent 60%),
+      var(--bg);
+    background-size:auto}
+  .wrap{max-width:1080px; padding:0 18px 80px}
+  .hero{border-bottom:1px solid var(--line); box-shadow:0 16px 44px rgba(0,0,0,.45)}
+  .hero h1{font-size:clamp(40px,8.5vw,80px); text-shadow:0 6px 28px rgba(0,0,0,.6)}
+  .hero h1 .hot{-webkit-text-stroke:2px var(--fire2); text-shadow:0 0 22px rgba(255,90,31,.35)}
+  .hero p{font-weight:400}
+  .chip{border-radius:999px; clip-path:none; padding:6px 16px}
+  .hudnav{background:rgba(7,10,18,.88)}
+  .hudnav a{border-radius:999px; clip-path:none; transition:background .18s,color .18s,border-color .18s}
+  section{margin-top:60px}
+  .sec-head .step{font-size:44px; -webkit-text-stroke:1.6px var(--fire); text-shadow:none; opacity:.9}
+  .sec-head h2{font-size:clamp(25px,4.6vw,38px)}
+  .sec-sub{font-weight:400; font-size:17px}
+  .card,.hud,.wcard,.result,.fixout,.tblwrap{border-radius:var(--r)}
+  .card::before,.result::before,.hud::before,.card::after,.result::after,.hud::after{display:none}
+  .card{padding:26px}
+  select,input[type="search"]{border-radius:var(--r-sm); padding:12px 15px; transition:border-color .18s, box-shadow .18s}
+  select:focus,input[type="search"]:focus{border-color:var(--cyan); box-shadow:0 0 0 3px rgba(34,230,238,.16); outline:none}
+  .opt{border-radius:999px; clip-path:none; padding:9px 20px}
+  .opt:hover{transform:translateY(-1px)}
+  .opt[aria-pressed="true"]{box-shadow:0 6px 18px rgba(34,230,238,.22)}
+  .result{padding:28px; box-shadow:0 14px 38px rgba(0,0,0,.48)}
+  .bar{height:12px; border-radius:999px; clip-path:none}
+  .bar i{border-radius:999px; box-shadow:none}
+  .val b{text-shadow:none}
+  .stepper{border-radius:var(--r-sm); clip-path:none}
+  .extra{border-radius:var(--r-sm); clip-path:none}
+  .btn{border-radius:var(--r-sm); clip-path:none; box-shadow:0 8px 22px rgba(255,90,31,.24)}
+  .wcard:hover,.hud:hover{transform:translateY(-3px)}
+  .wcard[aria-pressed="true"]{box-shadow:0 12px 30px rgba(0,0,0,.45), 0 0 0 1px rgba(255,90,31,.35)}
+  .wcard[aria-pressed="true"]::before{clip-path:none; border-radius:0 var(--r) 0 var(--r-sm)}
+  .wcard .wclass{border-radius:999px; clip-path:none}
+  .wnums div{border-radius:var(--r-sm)}
+  .code{border-radius:var(--r-sm)}
+  .copy{border-radius:8px; clip-path:none}
+  .warn{border-radius:var(--r-sm)}
+  footer{margin-top:64px}
+  @media (max-width:560px){.result,.card{padding:20px} section{margin-top:46px}}
 </style>
 </head>
 <body>
