@@ -455,7 +455,7 @@
   <!-- 1: phone + style -->
   <section id="calc">
     <div class="sec-head"><span class="step">1</span><h2 id="calcTitle">اختر هاتفك وأسلوب لعبك</h2></div>
-    <p class="sec-sub">اختر الشركة وبعدها موديل جهازك بالضبط، أو ابحث باسم الموديل على طول. والآيفون موجود بكل أجياله وبكل نسخاته: <b>العادي والبرو والبرو ماكس</b> والبلس والميني وSE، اختر نوعك من الأزرار وتطلع لك موديلاته بس. الجهاز الضعيف والشاشة <span class="num">60Hz</span> يحتاجان حساسية أعلى لتعويض بطء الاستجابة، والجهاز القوي <span class="num">120Hz</span> يحتاج أقل حتى ما يطير الأيم فوق الرأس، وعشان كذا الأرقام تتغير من موديل لموديل.</p>
+    <p class="sec-sub">اختر الشركة وبعدها موديل جهازك من القائمة الجاهزة. والآيفون موجود بكل أجياله وبكل نسخاته: <b>العادي والبرو والبرو ماكس</b> والبلس والميني وSE، اختر نوعك من الأزرار وتطلع لك موديلاته بس. الجهاز الضعيف والشاشة <span class="num">60Hz</span> يحتاجان حساسية أعلى لتعويض بطء الاستجابة، والجهاز القوي <span class="num">120Hz</span> يحتاج أقل حتى ما يطير الأيم فوق الرأس، وعشان كذا الأرقام تتغير من موديل لموديل.</p>
 
     <div class="card">
       <label class="fld" style="margin-top:0">جهازك</label>
@@ -467,10 +467,6 @@
         <div>
           <label class="fld" for="brandSel">الشركة</label>
           <select id="brandSel"></select>
-        </div>
-        <div>
-          <label class="fld" for="modelSearch">ابحث عن موديلك</label>
-          <input type="search" id="modelSearch" placeholder="مثال: آيفون 13 برو ماكس أو S23" aria-label="ابحث عن موديل جهازك" />
         </div>
       </div>
       <div id="variantWrap" hidden>
@@ -843,7 +839,7 @@
   }
 
   /* --- company + model pickers --- */
-  var brandSel = $("brandSel"), modelSel = $("modelSel"), modelSearch = $("modelSearch");
+  var brandSel = $("brandSel"), modelSel = $("modelSel");
   var ALL = [];
   BRANDS.forEach(function(b){
     b.flat = [];
@@ -917,10 +913,7 @@
 
   function fillModels(){
     $("variantWrap").hidden = !(state.device === "phone" && brandSel.value === "apple");
-    var q = modelSearch.value.trim().toLowerCase()
-      .replace(/برو\s*ماكس/g, "pro max").replace(/برو/g, "pro")
-      .replace(/آيفون|ايفون/g, "iphone").replace(/آيباد|ايباد/g, "ipad")
-      .replace(/ميني/g, "mini").replace(/بلس/g, "plus");
+    var q = "";
     modelSel.innerHTML = "";
     var shown = 0;
     function addGroup(label, phones){
@@ -976,12 +969,10 @@
     render();
   }
   brandSel.addEventListener("change", function(){
-    modelSearch.value = "";
     var b = BRANDS.filter(function(x){ return x.id === brandSel.value; })[0];
     state.phone = defaultFor(b); state.manual = [0,0,0,0,0,0];
     fillModels(); render();
   });
-  modelSearch.addEventListener("input", fillModels);
   modelSel.addEventListener("change", function(){
     if (modelSel.value === "") return;
     pickPhone(ALL[+modelSel.value]);
@@ -1005,8 +996,7 @@
       Array.prototype.forEach.call(variantOpts.children, function(x){
         x.setAttribute("aria-pressed", x === b ? "true" : "false");
       });
-      modelSearch.value = "";
-      if (v.id !== "all" && state.phone && iphoneVariant(state.phone) !== v.id){
+        if (v.id !== "all" && state.phone && iphoneVariant(state.phone) !== v.id){
         var cands = ALL.filter(function(p){
           return p.isApple && !p.isTablet && iphoneVariant(p) === v.id;
         });
@@ -1239,10 +1229,6 @@
     var tablet = type === "tablet";
     $("calcTitle").textContent = tablet ? "اختر آيبادك وأسلوب لعبك" : "اختر هاتفك وأسلوب لعبك";
     $("modelLabel").textContent = tablet ? "موديل الآيباد / التابلت" : "موديل الهاتف";
-    modelSearch.placeholder = tablet
-      ? "مثال: آيباد برو أو Tab S9 أو Pad 6"
-      : "مثال: آيفون 13 برو ماكس أو S23";
-    modelSearch.value = "";
     if (!state.phone || !deviceMatch(state.phone)){
       var b = state.phone
         ? BRANDS.filter(function(x){ return x.id === state.phone.brandId; })[0]
