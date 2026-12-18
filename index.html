@@ -272,60 +272,139 @@
   footer a{color:var(--cyan); font-weight:700; text-decoration:none}
   footer a:hover{color:var(--fire2); text-decoration:underline}
   .sr{position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0)}
+  button,a,select,input{touch-action:manipulation; -webkit-tap-highlight-color:transparent}
+  .hudnav a.active{color:#160a02; background:linear-gradient(120deg,var(--fire),var(--fire2)); border-color:var(--fire2)}
+
+  /* ---------- أول ما تدخل: هاتف أو آيباد ---------- */
+  .hero{min-height:100vh; min-height:100svh; display:flex; align-items:flex-end}
+  .hero img{position:absolute; inset:0; height:100%}
+  .hero .txt{position:relative; width:100%; padding-top:96px}
+  .hero h1{font-size:clamp(40px,8vw,78px)}
+  .device-q{font-family:"Changa","Tajawal",sans-serif; font-weight:800;
+            font-size:clamp(24px,4.6vw,34px); margin-top:22px; color:#fff}
+  .device-choices{display:grid; grid-template-columns:1fr 1fr; gap:14px;
+                  max-width:780px; margin-top:14px}
+  .device-card{position:relative; text-align:right; color:var(--ink); min-height:182px;
+    padding:20px; display:flex; flex-direction:column; align-items:flex-start; gap:5px;
+    background:linear-gradient(155deg,rgba(18,30,54,.88),rgba(5,10,20,.82));
+    border:1px solid rgba(34,230,238,.55); clip-path:var(--cut);
+    backdrop-filter:blur(7px); transition:transform .18s var(--ease), border-color .18s, background .18s}
+  .device-card:hover{transform:translateY(-3px); border-color:var(--fire2)}
+  .device-card:active{transform:scale(.985)}
+  .device-card svg{width:50px; height:58px; color:var(--cyan); flex:none}
+  .device-card.tablet svg{width:70px; color:var(--fire2)}
+  .device-card .dname{font-family:"Changa","Tajawal",sans-serif; font-size:34px;
+                      font-weight:800; line-height:1.15}
+  .device-card .ddesc{color:#c7d6f2; font-size:15px; font-weight:400; line-height:1.5}
+  .device-card .dcount{margin-top:auto; color:var(--fire2); font-weight:800; font-size:14.5px}
+  .device-card[aria-pressed="true"]{border-color:var(--fire);
+    background:linear-gradient(155deg,rgba(255,90,31,.30),rgba(5,10,20,.86));
+    box-shadow:0 18px 44px rgba(0,0,0,.55), 0 0 34px rgba(255,90,31,.25)}
+  .device-card[aria-pressed="true"]::after{content:"مختار ✓"; position:absolute; top:0;
+    inset-inline-end:0; background:var(--fire); color:#1c0d02; font-size:12.5px;
+    font-weight:800; padding:4px 14px; clip-path:polygon(0 0,100% 0,100% 100%,12px 100%)}
+  .device-hint{color:#b9c9e4; font-size:14.5px; margin-top:14px; font-weight:400}
+
+  /* مبدّل الجهاز داخل الحاسبة */
+  .device-switch{display:grid; grid-template-columns:1fr 1fr; gap:9px; margin-bottom:6px}
+  .device-switch button{border:1px solid var(--line2); background:var(--panel3); color:var(--ink);
+    clip-path:var(--cut); padding:12px 14px; font-size:17px; font-weight:800; min-height:54px}
+  .device-switch button[aria-pressed="true"]{
+    background:linear-gradient(120deg,var(--fire),var(--fire2)); border-color:var(--fire);
+    color:#1c0d02; box-shadow:0 10px 28px rgba(255,90,31,.30)}
+
+  /* ---------- استخدام الهاتف ---------- */
+  @media (max-width:760px){
+    body{overflow-x:clip}
+    .wrap{padding:0 12px calc(118px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+    .hero .txt{padding:64px 16px calc(104px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+    .hero h1{font-size:42px}
+    .hero p{font-size:16.5px}
+    .device-q{font-size:25px; margin-top:18px}
+    .device-choices{gap:10px}
+    .device-card{min-height:168px; padding:15px 14px}
+    .device-card svg{width:40px; height:48px}
+    .device-card.tablet svg{width:58px}
+    .device-card .dname{font-size:28px}
+    .device-card .ddesc{font-size:13.5px}
+    .device-card .dcount{font-size:13px}
+
+    /* شريط تنقّل سفلي بإبهامك */
+    .hudnav{position:fixed; top:auto; bottom:0; inset-inline:0; z-index:60;
+      background:rgba(5,8,15,.94); border-bottom:none; border-top:1px solid var(--line2);
+      box-shadow:0 -14px 38px rgba(0,0,0,.55)}
+    .hudnav .in{display:grid; grid-template-columns:repeat(6,1fr); gap:4px;
+      padding:7px 7px calc(7px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+    .hudnav a{display:flex; align-items:center; justify-content:center; text-align:center;
+      min-height:54px; padding:5px 2px; font-size:12.5px; line-height:1.3;
+      clip-path:none; border-radius:11px}
+
+    section{margin-top:40px; scroll-margin-top:14px}
+    .sec-head{gap:11px}
+    .sec-head .step{font-size:38px}
+    .sec-head h2{font-size:26px}
+    .sec-sub{font-size:16.5px}
+    .card,.result,.wcard,.hud,.fixout{border-radius:15px}
+    .card,.result{padding:17px 15px}
+    .grid2{gap:14px}
+    label.fld{font-size:16.5px; margin-top:18px}
+    select,input[type="search"]{min-height:56px; font-size:16px; border-radius:11px; padding:12px 14px}
+
+    .opts{display:grid; grid-template-columns:1fr 1fr; gap:9px}
+    .opt{min-height:54px; padding:10px 10px; font-size:15.5px; line-height:1.35}
+    #fingerOpts{grid-template-columns:repeat(3,1fr)}
+    #styleOpts .opt:last-child{grid-column:1/-1}
+    #wClassOpts{grid-template-columns:repeat(3,1fr)}
+    #fixOpts .opt{font-size:14.5px}
+
+    .result h3{font-size:27px}
+    .srow{grid-template-columns:1fr auto; grid-template-areas:"name val" "bar bar";
+      gap:7px 10px; padding:14px 0}
+    .srow .name{grid-area:name; font-size:17.5px}
+    .srow .bar{grid-area:bar; height:14px}
+    .srow .val{grid-area:val}
+    .val b{font-size:33px; min-width:54px}
+    .stepper{width:48px; height:48px; min-height:48px; font-size:23px}
+    .extras{display:grid; grid-template-columns:1fr; gap:8px}
+    .extra{padding:11px 14px}
+    .actions{display:grid; grid-template-columns:1.15fr .85fr; gap:9px}
+    .btn{min-height:56px; padding:13px 10px; font-size:16.5px}
+
+    .wgrid,.hudgrid{grid-template-columns:1fr; gap:12px}
+    .wcard{padding:16px 15px}
+    .wcard .wname{font-size:24px}
+    .wnums b{font-size:21px}
+    .code{flex-direction:column; align-items:stretch; padding:12px}
+    .code code{font-size:15px; text-align:center}
+    .copy{min-height:50px; font-size:16px}
+
+    /* جدول الأساليب يصير بطاقات، بلا تمرير جانبي */
+    .tblwrap{overflow:visible; border:none; background:none; box-shadow:none}
+    #styleTable,#styleTable tbody{display:block; width:100%}
+    #styleTable thead{display:none}
+    #styleTable tbody{display:grid; gap:12px}
+    #styleTable tbody tr{display:grid; grid-template-columns:repeat(3,1fr); gap:8px;
+      padding:14px; border:1px solid var(--line); border-radius:15px;
+      background:linear-gradient(155deg,var(--panel2),var(--panel)); box-shadow:var(--shadow)}
+    #styleTable tbody th{grid-column:1/-1; padding:0 0 4px; font-size:18px}
+    #styleTable td{display:block; border:1px solid var(--line); background:#070d1a;
+      padding:8px 4px; border-radius:9px}
+    #styleTable td::before{content:attr(data-label); display:block; color:var(--muted);
+      font-size:11.5px; font-weight:700; line-height:1.4}
+    #styleTable td b{font-size:21px}
+    #styleTable tr.hl{border-color:rgba(255,90,31,.7)}
+    #styleTable tr.hl td,#styleTable tr.hl th{background:transparent; box-shadow:none}
+    #styleTable tr.hl td{background:rgba(255,90,31,.10)}
+  }
+  @media (max-width:380px){
+    .device-card .ddesc{display:none}
+    .device-card{min-height:142px}
+    .hudnav a{font-size:11.5px}
+    .actions{grid-template-columns:1fr}
+  }
   @media (prefers-reduced-motion: reduce){
     *{animation:none!important; transition:none!important; scroll-behavior:auto!important}
   }
-
-  /* ---------- Taste refinement: calmer, consistent, professional ---------- */
-  :root{
-    --bg:#070a12; --panel:#0d1322; --panel2:#101827; --panel3:#141f33;
-    --muted:#9fb0cc; --line:#1d2942; --line2:#2a3a5c;
-    --shadow:0 10px 30px rgba(0,0,0,.42);
-    --r:14px; --r-sm:10px;
-  }
-  body{font-size:16.5px; line-height:1.7; letter-spacing:.002em;
-    background:
-      radial-gradient(900px 480px at 85% -120px, rgba(255,90,31,.10), transparent 60%),
-      radial-gradient(820px 520px at 8% 12%, rgba(34,230,238,.06), transparent 60%),
-      var(--bg);
-    background-size:auto}
-  .wrap{max-width:1080px; padding:0 18px 80px}
-  .hero{border-bottom:1px solid var(--line); box-shadow:0 16px 44px rgba(0,0,0,.45)}
-  .hero h1{font-size:clamp(40px,8.5vw,80px); text-shadow:0 6px 28px rgba(0,0,0,.6)}
-  .hero h1 .hot{-webkit-text-stroke:2px var(--fire2); text-shadow:0 0 22px rgba(255,90,31,.35)}
-  .hero p{font-weight:400}
-  .chip{border-radius:999px; clip-path:none; padding:6px 16px}
-  .hudnav{background:rgba(7,10,18,.88)}
-  .hudnav a{border-radius:999px; clip-path:none; transition:background .18s,color .18s,border-color .18s}
-  section{margin-top:60px}
-  .sec-head .step{font-size:44px; -webkit-text-stroke:1.6px var(--fire); text-shadow:none; opacity:.9}
-  .sec-head h2{font-size:clamp(25px,4.6vw,38px)}
-  .sec-sub{font-weight:400; font-size:17px}
-  .card,.hud,.wcard,.result,.fixout,.tblwrap{border-radius:var(--r)}
-  .card::before,.result::before,.hud::before,.card::after,.result::after,.hud::after{display:none}
-  .card{padding:26px}
-  select,input[type="search"]{border-radius:var(--r-sm); padding:12px 15px; transition:border-color .18s, box-shadow .18s}
-  select:focus,input[type="search"]:focus{border-color:var(--cyan); box-shadow:0 0 0 3px rgba(34,230,238,.16); outline:none}
-  .opt{border-radius:999px; clip-path:none; padding:9px 20px}
-  .opt:hover{transform:translateY(-1px)}
-  .opt[aria-pressed="true"]{box-shadow:0 6px 18px rgba(34,230,238,.22)}
-  .result{padding:28px; box-shadow:0 14px 38px rgba(0,0,0,.48)}
-  .bar{height:12px; border-radius:999px; clip-path:none}
-  .bar i{border-radius:999px; box-shadow:none}
-  .val b{text-shadow:none}
-  .stepper{border-radius:var(--r-sm); clip-path:none}
-  .extra{border-radius:var(--r-sm); clip-path:none}
-  .btn{border-radius:var(--r-sm); clip-path:none; box-shadow:0 8px 22px rgba(255,90,31,.24)}
-  .wcard:hover,.hud:hover{transform:translateY(-3px)}
-  .wcard[aria-pressed="true"]{box-shadow:0 12px 30px rgba(0,0,0,.45), 0 0 0 1px rgba(255,90,31,.35)}
-  .wcard[aria-pressed="true"]::before{clip-path:none; border-radius:0 var(--r) 0 var(--r-sm)}
-  .wcard .wclass{border-radius:999px; clip-path:none}
-  .wnums div{border-radius:var(--r-sm)}
-  .code{border-radius:var(--r-sm)}
-  .copy{border-radius:8px; clip-path:none}
-  .warn{border-radius:var(--r-sm)}
-  footer{margin-top:64px}
-  @media (max-width:560px){.result,.card{padding:20px} section{margin-top:46px}}
 </style>
 </head>
 <body>
@@ -335,16 +414,25 @@
   <div class="veil"></div>
   <div class="cross" aria-hidden="true"></div>
   <div class="side" aria-hidden="true">SENSITIVITY SYSTEM — 0 / 200</div>
-  <div class="txt wrap" style="padding-bottom:22px">
+  <div class="txt wrap">
     <h1>حساسية فري فاير <span class="hot">المضبوطة</span></h1>
-    <p>أغلب مشاكل لاعبين فري فاير من الحساسية. اختر هاتفك وأسلوب لعبك وسلاحك، وخذ أرقامًا جاهزة على مقياس <span class="num">0–200</span> الجديد — بلا تخبيص وبلا نسخ أرقام غيرك.</p>
-    <div class="chips">
-      <span class="chip">كل الشركات</span>
-      <span class="chip">آيفون وآيباد بكل إصداراتها</span>
-      <span class="chip">سامسونج وشاومي وكل أندرويد</span>
-      <span class="chip">أرقام لكل سلاح</span>
-      <span class="chip">أكواد كنترول HUD</span>
+    <p>أغلب مشاكل لاعبين فري فاير من الحساسية. اختر جهازك أولًا، وبعدها أسلوب لعبك وسلاحك، وخذ أرقامًا جاهزة على مقياس <span class="num">0–200</span> الجديد — بلا تخبيص وبلا نسخ أرقام غيرك.</p>
+    <div class="device-q" id="deviceQ">تلعب على ويش؟</div>
+    <div class="device-choices" role="group" aria-labelledby="deviceQ">
+      <button type="button" class="device-card" data-device="phone" data-scroll="1" aria-pressed="true">
+        <svg viewBox="0 0 40 58" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><rect x="4" y="3" width="32" height="52" rx="6"/><line x1="15" y1="49" x2="25" y2="49"/><circle cx="20" cy="10" r="1.6" fill="currentColor" stroke="none"/></svg>
+        <span class="dname">هاتف</span>
+        <span class="ddesc">آيفون وسامسونج وشاومي وكل أندرويد، بكل إصداراتها</span>
+        <span class="dcount" id="phoneCount"></span>
+      </button>
+      <button type="button" class="device-card tablet" data-device="tablet" data-scroll="1" aria-pressed="false">
+        <svg viewBox="0 0 64 58" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><rect x="4" y="6" width="56" height="46" rx="6"/><circle cx="32" cy="46" r="1.8" fill="currentColor" stroke="none"/><line x1="12" y1="14" x2="52" y2="14" opacity=".45"/></svg>
+        <span class="dname">آيباد</span>
+        <span class="ddesc">آيباد بكل إصداراته وتابلتات كل الشركات، بشاشة أكبر</span>
+        <span class="dcount" id="tabletCount"></span>
+      </button>
     </div>
+    <p class="device-hint">اضغط جهازك وتنزل بك الحاسبة على موديلات جهازك بس، وتقدر تبدّل بينهما أي وقت من الحاسبة.</p>
   </div>
 </header>
 
@@ -352,10 +440,10 @@
   <div class="in">
     <a href="#calc">الحاسبة</a>
     <a href="#weapons">الأسلحة</a>
-    <a href="#styles">أساليب اللعب</a>
-    <a href="#hud">أكواد الكنترول</a>
-    <a href="#fix">حل مشكلة الأيم</a>
-    <a href="#apply">التطبيق والتدريب</a>
+    <a href="#styles" aria-label="أساليب اللعب">الأساليب</a>
+    <a href="#hud" aria-label="أكواد الكنترول">الكنترول</a>
+    <a href="#fix" aria-label="حل مشكلة الأيم">الأيم</a>
+    <a href="#apply" aria-label="التطبيق والتدريب">التدريب</a>
   </div>
 </nav>
 
@@ -363,17 +451,26 @@
 
   <!-- 1: phone + style -->
   <section id="calc">
-    <div class="sec-head"><span class="step">1</span><h2>اختر هاتفك وأسلوب لعبك</h2></div>
-    <p class="sec-sub">اختر الشركة وبعدها موديل هاتفك أو آيبادك بالضبط — عندنا جميع الشركات وجميع إصدارات هواتفها وآيباداتها وتابلتاتها. الهاتف الضعيف والشاشة <span class="num">60Hz</span> يحتاجان حساسية أعلى لتعويض بطء الاستجابة، والهاتف القوي <span class="num">120Hz</span> يحتاج أقل حتى ما يطير الأيم فوق الرأس، وعشان كذا الأرقام تتغير من موديل لموديل.</p>
+    <div class="sec-head"><span class="step">1</span><h2 id="calcTitle">اختر هاتفك وأسلوب لعبك</h2></div>
+    <p class="sec-sub">اختر الشركة وبعدها موديل جهازك بالضبط، أو ابحث باسم الموديل على طول. الجهاز الضعيف والشاشة <span class="num">60Hz</span> يحتاجان حساسية أعلى لتعويض بطء الاستجابة، والجهاز القوي <span class="num">120Hz</span> يحتاج أقل حتى ما يطير الأيم فوق الرأس، وعشان كذا الأرقام تتغير من موديل لموديل.</p>
 
     <div class="card">
+      <label class="fld" style="margin-top:0">جهازك</label>
+      <div class="device-switch" role="group" aria-label="نوع الجهاز">
+        <button type="button" data-device="phone" aria-pressed="true">هاتف</button>
+        <button type="button" data-device="tablet" aria-pressed="false">آيباد / تابلت</button>
+      </div>
       <div class="grid2">
         <div>
           <label class="fld" for="brandSel">الشركة</label>
           <select id="brandSel"></select>
         </div>
+        <div>
+          <label class="fld" for="modelSearch">ابحث عن موديلك</label>
+          <input type="search" id="modelSearch" placeholder="مثال: S23 أو آيفون 13 أو Note 13" aria-label="ابحث عن موديل جهازك" />
+        </div>
       </div>
-      <label class="fld" for="modelSel">موديل الهاتف / الآيباد / التابلت</label>
+      <label class="fld" for="modelSel" id="modelLabel">موديل الهاتف</label>
       <select id="modelSel"></select>
       <p class="note" id="modelCount" style="margin-top:8px"></p>
 
@@ -405,7 +502,7 @@
   <!-- 2: weapons -->
   <section id="weapons">
     <div class="sec-head"><span class="step">2</span><h2>أرقام كل سلاح</h2></div>
-    <p class="sec-sub">اللعبة فيها حساسية واحدة لكل الأسلحة، فأرقام كل سلاح هي تعديل على أرقام هاتفك يناسب السلاح اللي تلعب فيه أكثر. اضغط أي سلاح وتتحدث حساسيتك فوق على طول، والأرقام تحت كل سلاح محسوبة على هاتفك وأسلوبك الحالي.</p>
+    <p class="sec-sub">اللعبة فيها حساسية واحدة لكل الأسلحة، فأرقام كل سلاح هي تعديل على أرقام جهازك يناسب السلاح اللي تلعب فيه أكثر. اضغط أي سلاح وتتحدث حساسيتك فوق على طول، والأرقام تحت كل سلاح محسوبة على جهازك وأسلوبك الحالي.</p>
     <input type="search" id="wSearch" placeholder="ابحث عن سلاح… مثال: MP40 أو شوتقن" aria-label="ابحث عن سلاح" />
     <div class="opts" id="wClassOpts" style="margin-top:12px" role="group" aria-label="نوع السلاح"></div>
     <div class="wgrid" id="wGrid"></div>
@@ -414,8 +511,8 @@
 
   <!-- styles table -->
   <section id="styles">
-    <div class="sec-head"><span class="step">3</span><h2>أرقام كل أسلوب لعب على هاتفك</h2></div>
-    <p class="sec-sub">نفس هاتفك، خمسة أساليب. قارن واختر اللي يناسب لعبك، والصف المضيء هو أسلوبك الحالي.</p>
+    <div class="sec-head"><span class="step">3</span><h2>أرقام كل أسلوب لعب على جهازك</h2></div>
+    <p class="sec-sub">نفس جهازك، خمسة أساليب. قارن واختر اللي يناسب لعبك، والصف المضيء هو أسلوبك الحالي.</p>
     <div class="tblwrap"><table id="styleTable"></table></div>
   </section>
 
@@ -532,16 +629,15 @@
   /* جميع الشركات وجميع إصدارات هواتفها وآيباداتها وتابلتاتها */
   var BRANDS = [
   {id:"apple", name:"آبل — آيفون وآيباد", apple:true, def:"iPhone 13", groups:[
-    grp("آيفون 6 و SE الأول","old",43,"شاشة صغيرة 60Hz",["iPhone 6",["iPhone 6 Plus","old",46],"iPhone 6s",["iPhone 6s Plus","old",46],"iPhone SE (الجيل الأول)"]),
     grp("آيفون 7 و 8 و SE","old",43,"شاشة صغيرة 60Hz",["iPhone 7",["iPhone 7 Plus","old",46],["iPhone 8"],["iPhone 8 Plus","old",46],"iPhone SE (الجيل الثاني)","iPhone SE (الجيل الثالث)"]),
     grp("آيفون X و 11","mid60",45,"60Hz",["iPhone X",["iPhone XR","mid60",47],"iPhone XS",["iPhone XS Max","mid60",48],["iPhone 11","mid60",47],"iPhone 11 Pro",["iPhone 11 Pro Max","mid60",48]]),
     grp("آيفون 12 و 13","new60",46,"60Hz",[["iPhone 12 mini","new60",43],"iPhone 12","iPhone 12 Pro","iPhone 12 Pro Max",["iPhone 13 mini","new60",43],"iPhone 13",["iPhone 13 Pro","pro120",45],["iPhone 13 Pro Max","pro120",45]]),
     grp("آيفون 14 و 15","new60",46,"60Hz",["iPhone 14","iPhone 14 Plus",["iPhone 14 Pro","pro120",45],["iPhone 14 Pro Max","pro120",45],"iPhone 15","iPhone 15 Plus",["iPhone 15 Pro","pro120",45],["iPhone 15 Pro Max","pro120",45]]),
     grp("آيفون 16","new60",46,"60Hz",[["iPhone 16e","new60",45],"iPhone 16","iPhone 16 Plus",["iPhone 16 Pro","pro120",45],["iPhone 16 Pro Max","pro120",45]]),
     grp("آيفون 17 و 18","flag",46,"120Hz ProMotion",["iPhone 17","iPhone Air",["iPhone 17 Pro","flag",45],["iPhone 17 Pro Max","flag",45],"iPhone 18",["iPhone 18 Pro","flag",45],["iPhone 18 Pro Max","flag",45]]),
-    grp("آيباد الأساسي","tabOld",54,null,["iPad (الجيل الأول)","iPad 2","iPad (الجيل الثالث)","iPad (الجيل الرابع)","iPad (الجيل الخامس)","iPad (الجيل السادس)","iPad (الجيل السابع)","iPad (الجيل الثامن)","iPad (الجيل التاسع)",["iPad (الجيل العاشر)","tab",52],["iPad (الجيل الحادي عشر A16)","tab",52]]),
-    grp("آيباد Air","tabOld",52,null,["iPad Air (الجيل الأول)","iPad Air 2","iPad Air 3",["iPad Air 4","tab"],["iPad Air 5 (M1)","tab"],["iPad Air 11 بوصة (M2)","tab"],["iPad Air 13 بوصة (M2)","tab",50],["iPad Air 11 بوصة (M3)","tab"],["iPad Air 13 بوصة (M3)","tab",50],["iPad Air 11 بوصة (M4)","tab"],["iPad Air 13 بوصة (M4)","tab",50]]),
-    grp("آيباد mini","tabOld",48,null,["iPad mini (الجيل الأول)","iPad mini 2","iPad mini 3","iPad mini 4","iPad mini 5",["iPad mini 6","tab",48],["iPad mini 7 (A17 Pro)","tab",48]]),
+    grp("آيباد الأساسي","tabOld",54,null,["iPad (الجيل الخامس)","iPad (الجيل السادس)","iPad (الجيل السابع)","iPad (الجيل الثامن)","iPad (الجيل التاسع)",["iPad (الجيل العاشر)","tab",52],["iPad (الجيل الحادي عشر A16)","tab",52]]),
+    grp("آيباد Air","tabOld",52,null,["iPad Air 3",["iPad Air 4","tab"],["iPad Air 5 (M1)","tab"],["iPad Air 11 بوصة (M2)","tab"],["iPad Air 13 بوصة (M2)","tab",50],["iPad Air 11 بوصة (M3)","tab"],["iPad Air 13 بوصة (M3)","tab",50],["iPad Air 11 بوصة (M4)","tab"],["iPad Air 13 بوصة (M4)","tab",50]]),
+    grp("آيباد mini","tabOld",48,null,["iPad mini 4","iPad mini 5",["iPad mini 6","tab",48],["iPad mini 7 (A17 Pro)","tab",48]]),
     grp("آيباد Pro","tab",50,null,["iPad Pro 9.7 بوصة","iPad Pro 10.5 بوصة",["iPad Pro 11 بوصة (الجيل الأول)","tabPro"],["iPad Pro 11 بوصة (الجيل الثاني)","tabPro"],["iPad Pro 11 بوصة (الجيل الثالث M1)","tabPro"],["iPad Pro 11 بوصة (الجيل الرابع M2)","tabPro"],["iPad Pro 11 بوصة (M4)","tabPro"],["iPad Pro 11 بوصة (M5)","tabPro"],["iPad Pro 12.9 بوصة (الجيل الأول)","tabOld",50],["iPad Pro 12.9 بوصة (الجيل الثاني)","tabOld",50],["iPad Pro 12.9 بوصة (الجيل الثالث)","tabPro",48],["iPad Pro 12.9 بوصة (الجيل الرابع)","tabPro",48],["iPad Pro 12.9 بوصة (الجيل الخامس M1)","tabPro",48],["iPad Pro 12.9 بوصة (الجيل السادس M2)","tabPro",48],["iPad Pro 13 بوصة (M4)","tabPro",48],["iPad Pro 13 بوصة (M5)","tabPro",48]])
   ]},
   {id:"samsung", name:"سامسونج", def:"Galaxy A55", groups:[
@@ -586,17 +682,14 @@
     grp("Tecno Camon و Phantom و Pova","new60",46,null,[["Tecno Camon 16","mid60"],["Tecno Camon 17","mid60"],["Tecno Camon 18","mid60"],["Tecno Camon 19","mid60"],"Tecno Camon 20","Tecno Camon 20 Pro","Tecno Camon 30","Tecno Camon 30 Pro","Tecno Camon 40","Tecno Camon 40 Pro",["Tecno Phantom X","pro120"],["Tecno Phantom X2","pro120"],["Tecno Phantom X2 Pro","pro120"],["Tecno Pova 3","mid60"],"Tecno Pova 4","Tecno Pova 5","Tecno Pova 5 Pro","Tecno Pova 6","Tecno Pova 6 Pro","Tecno Pova 7"]),
     grp("Itel","old",45,null,["Itel A60","Itel A70","Itel P40","Itel P55",["Itel S23","mid60"],["Itel S24","mid60"],["Itel S25","mid60"]])
   ]},
-  {id:"honor", name:"هونر Honor", def:"Honor X9", groups:[
-    grp("Honor Magic","pro120",45,null,["Honor Magic3","Honor Magic4","Honor Magic4 Pro","Honor Magic5","Honor Magic5 Pro",["Honor Magic6","flag"],["Honor Magic6 Pro","flag"],["Honor Magic7","flag"],["Honor Magic7 Pro","flag"],["Honor Magic8","flag"],["Honor Magic8 Pro","flag"],"Honor Magic V2","Honor Magic V3",["Honor Magic V5","flag"],"Honor Magic Flip"]),
-    grp("Honor — أرقام و X","new60",46,null,[["Honor 50","mid60"],["Honor 60","mid60"],"Honor 70","Honor 90","Honor 100","Honor 200","Honor 200 Pro","Honor 300","Honor 400","Honor 400 Pro","Honor 600","Honor 600 Pro",["Honor X5","old"],["Honor X5 Plus","old"],["Honor X6","old"],["Honor X6a","old"],["Honor X6b","old"],["Honor X7","old"],["Honor X7a","old"],["Honor X7b","mid60"],["Honor X7c","mid60"],["Honor X8","mid60"],["Honor X8a","mid60"],"Honor X8b","Honor X9","Honor X9a","Honor X9b","Honor X9c",["Honor X9d","pro120"]]),
-    grp("تابلت هونر","tab",52,null,["Honor Pad 8","Honor Pad 9","Honor Pad 10",["Honor MagicPad","tabPro"],["Honor MagicPad2","tabPro"]])
-  ]},
-  {id:"huawei", name:"هواوي", def:"Huawei Mate 50", groups:[
+  {id:"huawei", name:"هواوي / هونر", def:"Honor X9b", groups:[
     grp("Huawei Mate و P و Pura","pro120",45,null,[["Huawei Mate 20","mid60"],["Huawei Mate 20 Pro","mid60"],"Huawei Mate 30","Huawei Mate 30 Pro","Huawei Mate 40","Huawei Mate 40 Pro","Huawei Mate 50","Huawei Mate 50 Pro",["Huawei Mate 60","flag"],["Huawei Mate 60 Pro","flag"],["Huawei Mate 70","flag"],["Huawei Mate 70 Pro","flag"],["Huawei P30","mid60"],["Huawei P30 Pro","mid60"],"Huawei P40","Huawei P40 Pro","Huawei P50","Huawei P50 Pro",["Huawei P60","flag"],["Huawei P60 Pro","flag"],["Huawei Pura 70","flag"],["Huawei Pura 70 Pro","flag"],["Huawei Pura 70 Ultra","flag"],["Huawei Pura 80","flag"],["Huawei Pura 80 Pro","flag"]]),
     grp("Huawei Nova و Y","mid60",46,null,["Huawei Nova 7","Huawei Nova 8","Huawei Nova 9",["Huawei Nova 10","new60"],["Huawei Nova 11","new60"],["Huawei Nova 12","new60"],["Huawei Nova 13","new60"],["Huawei Nova 14","new60"],["Huawei Y6","old"],["Huawei Y7","old"],["Huawei Y9","old"],"Huawei Y61","Huawei Y70","Huawei Y71","Huawei Y72","Huawei Y90"]),
-    grp("تابلت هواوي","tab",52,null,["Huawei MatePad 10.4","Huawei MatePad 11","Huawei MatePad 11.5","Huawei MatePad 11.5S",["Huawei MatePad 12.2","tabPro"],["Huawei MatePad 13.2","tabPro",50],"Huawei MatePad SE"])
+    grp("Honor Magic","pro120",45,null,["Honor Magic3","Honor Magic4","Honor Magic4 Pro","Honor Magic5","Honor Magic5 Pro",["Honor Magic6","flag"],["Honor Magic6 Pro","flag"],["Honor Magic7","flag"],["Honor Magic7 Pro","flag"],["Honor Magic8","flag"],["Honor Magic8 Pro","flag"],"Honor Magic V2","Honor Magic V3",["Honor Magic V5","flag"],"Honor Magic Flip"]),
+    grp("Honor — أرقام و X","new60",46,null,[["Honor 50","mid60"],["Honor 60","mid60"],"Honor 70","Honor 90","Honor 100","Honor 200","Honor 200 Pro","Honor 300","Honor 400","Honor 400 Pro",["Honor X6","old"],["Honor X7","old"],["Honor X8","mid60"],["Honor X8a","mid60"],"Honor X8b","Honor X9","Honor X9a","Honor X9b","Honor X9c",["Honor X9d","pro120"]]),
+    grp("تابلت هواوي وهونر","tab",52,null,["Huawei MatePad 10.4","Huawei MatePad 11","Huawei MatePad 11.5","Huawei MatePad 11.5S",["Huawei MatePad 12.2","tabPro"],["Huawei MatePad 13.2","tabPro",50],"Huawei MatePad SE","Honor Pad 8","Honor Pad 9","Honor Pad 10",["Honor MagicPad","tabPro"],["Honor MagicPad2","tabPro"]])
   ]},
-  {id:"oneplus", name:"ون بلس", def:"OnePlus 12", groups:[
+  {id:"oneplus", name:"ون بلس", def:"OnePlus 12R", groups:[
     grp("OnePlus — فلاجشيب","pro120",45,null,[["OnePlus 7","mid60"],["OnePlus 7 Pro","mid60"],["OnePlus 7T","mid60"],"OnePlus 8","OnePlus 8 Pro","OnePlus 8T","OnePlus 9","OnePlus 9 Pro",["OnePlus 9R","new60"],"OnePlus 10 Pro","OnePlus 10T","OnePlus 11",["OnePlus 11R","new60"],["OnePlus 12","flag"],["OnePlus 12R","pro120"],["OnePlus 13","flag"],["OnePlus 13R","pro120"],["OnePlus 13s","flag"],["OnePlus 15","flag"],"OnePlus Open"]),
     grp("OnePlus Nord و Ace","new60",46,null,[["OnePlus Nord","mid60"],["OnePlus Nord 2","mid60"],"OnePlus Nord 2T","OnePlus Nord 3","OnePlus Nord 4","OnePlus Nord 5",["OnePlus Nord CE","mid60"],["OnePlus Nord CE2","mid60"],"OnePlus Nord CE3","OnePlus Nord CE4",["OnePlus Nord CE4 Lite","mid60"],"OnePlus Nord CE5",["OnePlus N10","mid60"],["OnePlus N20","mid60"],"OnePlus N30","OnePlus Ace","OnePlus Ace 2","OnePlus Ace 3",["OnePlus Ace 3 Pro","pro120"],["OnePlus Ace 5","pro120"],["OnePlus Ace 5 Pro","flag"]]),
     grp("تابلت ون بلس","tabPro",52,null,["OnePlus Pad","OnePlus Pad 2","OnePlus Pad 3",["OnePlus Pad Go","tab"]])
@@ -636,35 +729,6 @@
   ]}
   ];
 
-
-  /* بلا تكرارات: كل موديل مرة وحدة بصيغته الأساسية والبلس بس */
-  (function(){
-    function isVariant(name){
-      if (/\b(Ultra|Pro|Max|FE|mini|Lite|Neo|Turbo|Fusion)\b/.test(name)) return true;
-      if (/^Galaxy .*\bEdge\b/.test(name)) return true;
-      if (/^Pixel .*\b(XL|Fold)\b/.test(name) || /^Pixel \d+a$/.test(name)) return true;
-      if (/^Xiaomi \d+T$/.test(name)) return true;
-      if (/^OnePlus \d+R$/.test(name)) return true;
-      if (/^Galaxy A\d+s$/.test(name)) return true;
-      if (/^Honor X\d+[abcd]$/.test(name)) return true;
-      if (/\b(Flip|Fold)\d*\b/.test(name) && !/^Galaxy Z (Fold|Flip)\d*$/.test(name) && !/^Motorola Razr/.test(name)) return true;
-      return false;
-    }
-    BRANDS.forEach(function(b){
-      var seen = {};
-      b.groups = b.groups.map(function(g){
-        var phones = g[1].filter(function(ph){
-          var key = ph.name.trim().toLowerCase();
-          if (seen[key]) return false;
-          seen[key] = true;
-          if (ph.tier.indexOf("tab") === 0) return true;
-          return !isVariant(ph.name);
-        });
-        return [g[0], phones];
-      }).filter(function(g){ return g[1].length; });
-    });
-  })();
-
   var STYLES = [
     {id:"balanced", name:"متوازن", desc:"لكل المواقف", off:[0,0,0,0,0,0]},
     {id:"headshot", name:"هيدشوت / ون تاب", desc:"سحب سريع للرأس", off:[7,7,3,0,-4,4]},
@@ -681,68 +745,25 @@
 
   /* Weapon offsets on top of phone+style, scaled to avoid hitting 200 everywhere */
   var WEAPONS = [
-    {name:"AK47", ar:"رشاش AK47", cls:"رشاشات", off:[-1, 0, 2, 2, -1, -1], tip:"دمجه عالي وارتداده يرفع الأيم بنفسه، فلا تسحب زيادة."},
-    {name:"M4A1", ar:"رشاش M4A1", cls:"رشاشات", off:[0, 0, 2, 2, 0, 0], tip:"خيار آمن لكل المسافات، خصوصًا مع 2x و4x."},
-    {name:"SCAR", ar:"رشاش SCAR", cls:"رشاشات", off:[0, 1, 2, 2, 0, 0], tip:"أثبت رشاش، ارتداده قليل فتقدر تسحب بثقة في المتوسط."},
-    {name:"FAMAS", ar:"رشاش FAMAS", cls:"رشاشات", off:[1, 1, 2, 2, 0, 1], tip:"طلقاته دفعات سريعة، اسحب مع كل دفعة سحبة صغيرة."},
-    {name:"AUG", ar:"رشاش AUG", cls:"رشاشات", off:[0, 1, 3, 2, 0, 0], tip:"ثابت من بعيد، زين مع 4x ولا ترش فيه قريب."},
-    {name:"Groza", ar:"رشاش Groza", cls:"رشاشات", off:[0, 1, 2, 1, -1, 0], tip:"قوي وثابت، عاملْه مثل SCAR بس بدمج أعلى."},
-    {name:"XM8", ar:"رشاش XM8", cls:"رشاشات", off:[1, 1, 2, 2, 0, 1], tip:"سرعة ضرب عالية، زين في الرش المتوسط بالنقطة الحمراء."},
-    {name:"PARAFAL", ar:"رشاش PARAFAL", cls:"رشاشات", off:[0, 1, 2, 2, -1, 0], tip:"دمج عالي وارتداد متوسط، سحبة هادية ومتدرجة."},
-    {name:"AN94", ar:"رشاش AN94", cls:"رشاشات", off:[0, 1, 2, 2, 0, 0], tip:"دفعات دقيقة، اضرب طلقات متقطعة من بعيد."},
-    {name:"Kingfisher", ar:"رشاش Kingfisher", cls:"رشاشات", off:[1, 1, 2, 2, 0, 1], tip:"سريع ومتوازن، ينفع رش قريب ومتوسط."},
-    {name:"G36", ar:"رشاش G36", cls:"رشاشات", off:[0, 1, 2, 2, 0, 0], tip:"وضعان للضرب، الثبات أعلى في الوضع البعيد."},
-    {name:"M7", ar:"رشاش M7", cls:"رشاشات", off:[0, 1, 2, 2, 0, 0], tip:"جديد ومتوازن، جرّبه مثل M4A1 وعدّل 5 فوق أو تحت."},
-    {name:"MP40", ar:"رشاش قصير MP40", cls:"SMG", off:[4, 6, 2, -1, -2, 4], tip:"ضرب متواصل وتتبع: لا تسحب بقوة، خلّ السحبة ناعمة ومتدرجة."},
-    {name:"UMP", ar:"رشاش قصير UMP", cls:"SMG", off:[2, 4, 4, 0, -2, 3], tip:"ثباته عالي، ينفع بالنقطة الحمراء و2x في المتوسط."},
-    {name:"MP5", ar:"رشاش قصير MP5", cls:"SMG", off:[2, 4, 3, 0, -2, 3], tip:"متوازن بين السرعة والثبات، زين للمبتدئ في الرش."},
-    {name:"P90", ar:"رشاش قصير P90", cls:"SMG", off:[3, 5, 2, -1, -2, 3], tip:"مخزنه كبير، رش متواصل وسحبة متدرجة بلا توقف."},
-    {name:"Vector", ar:"رشاش قصير Vector", cls:"SMG", off:[4, 5, 2, -2, -3, 4], tip:"طلقاته تخلص بسرعة، فالسحبة لازم تكون من أول طلقة."},
-    {name:"Thompson", ar:"رشاش قصير Thompson", cls:"SMG", off:[3, 5, 2, -1, -2, 3], tip:"دمج قريب عالي، اقتحم واسحب من الصدر للرأس."},
-    {name:"Bizon", ar:"رشاش قصير Bizon", cls:"SMG", off:[2, 4, 3, 0, -2, 3], tip:"مخزن كبير وثبات زين، ينفع للمبتدئ."},
-    {name:"VSS", ar:"رشاش قصير VSS", cls:"SMG", off:[0, 2, 4, 3, -3, 0], tip:"فيه منظار وكاتم، العب فيه من متوسط ولا تقترب."},
-    {name:"MAC10", ar:"رشاش قصير MAC10", cls:"SMG", off:[5, 6, 1, -2, -3, 5], tip:"أسرع رش قريب، سحبة خفيفة وتتبع سريع."},
-    {name:"CG15", ar:"رشاش قصير CG15", cls:"SMG", off:[3, 5, 2, -1, -2, 3], tip:"شحنته تدمج الثلج، صوّب ثابت واشحن قبل الاقتحام."},
-    {name:"Skorp", ar:"رشاش قصير Skorp", cls:"SMG", off:[4, 5, 2, -1, -2, 4], tip:"جديد وسريع قريب، عاملْه مثل MP40 بسحبة أنعم."},
-    {name:"M1887", ar:"شوتقن M1887", cls:"شوتقن", off:[6, 5, -1, -5, -10, 6], tip:"أسرع سحبة لفوق في اللعبة: صوّب على الصدر واسحب سحبة قصيرة وحادة."},
-    {name:"M1014", ar:"شوتقن M1014", cls:"شوتقن", off:[5, 5, -1, -5, -8, 5], tip:"رش قريب: خلّ الأيم على مستوى الرقبة وكمّل السحب وانت تضرب."},
-    {name:"SPAS12", ar:"شوتقن SPAS12", cls:"شوتقن", off:[5, 5, -1, -5, -8, 5], tip:"طلقات متتالية قريبة، سحبة ثابتة بلا قفز."},
-    {name:"MAG-7", ar:"شوتقن MAG-7", cls:"شوتقن", off:[5, 5, -1, -5, -9, 5], tip:"قريب جدًا يذوب، والسحبة تكون أقصر من M1887."},
-    {name:"M1216", ar:"شوتقن M1216", cls:"شوتقن", off:[5, 5, 0, -4, -8, 5], tip:"مخزن دوّار سريع، رش قريب وبدّل الهدف بسرعة."},
-    {name:"Charge Buster", ar:"شوتقن Charge Buster", cls:"شوتقن", off:[4, 5, -1, -5, -9, 5], tip:"شحنة كاملة من قريب تنهي، لا تطلق قبل ما تشحن."},
-    {name:"M590", ar:"شوتقن M590", cls:"شوتقن", off:[5, 5, -1, -5, -8, 5], tip:"متوازن قريب، سحبة قصيرة وحادة مثل M1014."},
-    {name:"Trogon", ar:"شوتقن Trogon", cls:"شوتقن", off:[4, 5, 0, -4, -8, 5], tip:"فيه وضع بعيد بقنبلة، القريب سحبة ون تاب."},
-    {name:"AWM", ar:"قناصة AWM", cls:"قناصات", off:[-7, -8, -6, -5, -11, -5], tip:"أبطأ حساسية: الثبات أهم من السرعة، وافتح المنظار على الرأس مباشرة."},
-    {name:"Kar98k", ar:"قناصة Kar98k", cls:"قناصات", off:[-6, -7, -5, -4, -8, -4], tip:"أسرع من AWM في الفتح، زين للكويك سكوب."},
-    {name:"M82B", ar:"قناصة M82B", cls:"قناصات", off:[-5, -6, -4, -2, -6, -3], tip:"يكسر الثلج والعربات، حساسيته أثقل شوي من Kar98k."},
-    {name:"M24", ar:"قناصة M24", cls:"قناصات", off:[-6, -7, -5, -4, -9, -4], tip:"خفيفة وسريعة الفتح، زينة للكويك سكوب."},
-    {name:"VSK94", ar:"قناصة VSK94", cls:"قناصات", off:[-4, -5, -3, -2, -7, -3], tip:"نصف آلية بكاتم، طلقات متتالية وتتبع هادي."},
-    {name:"Treatment Sniper", ar:"قناصة علاج Treatment Sniper", cls:"قناصات", off:[-5, -6, -4, -3, -8, -4], tip:"تعالج صاحبك من بعيد، صوّب ثابت على جسمه."},
-    {name:"Hawk", ar:"قناصة Hawk", cls:"قناصات", off:[-6, -7, -5, -4, -9, -4], tip:"طلقتان متتاليتان، الثانية تصحح الأولى فلا تحرك كثير."},
-    {name:"SKS", ar:"ماركسمان SKS", cls:"ماركسمان", off:[-2, -1, 1, 1, -5, -1], tip:"طلقات متتالية بسكوب، تتبّع الهدف ولا تسحب بقوة."},
-    {name:"SVD", ar:"ماركسمان SVD", cls:"ماركسمان", off:[-2, 0, 2, 2, -5, -1], tip:"دمج بعيد عالي، اضرب متقطع وخلّ الأيم يرجع."},
-    {name:"Woodpecker", ar:"ماركسمان Woodpecker", cls:"ماركسمان", off:[1, 5, 6, 4, -4, 0], tip:"لعبه على 2x و4x: طلقات مفردة وسحبة صغيرة لكل طلقة."},
-    {name:"AC80", ar:"ماركسمان AC80", cls:"ماركسمان", off:[0, 3, 5, 3, -4, 0], tip:"دمج إضافي مع التتبع، سحبة صغيرة لكل طلقة."},
-    {name:"M14", ar:"ماركسمان M14", cls:"ماركسمان", off:[0, 2, 4, 3, -2, 0], tip:"دمج عالي من بعيد، العب فيه بسكوب ولا ترش."},
-    {name:"Winchester", ar:"ماركسمان Winchester", cls:"ماركسمان", off:[0, 3, 4, 3, -4, 0], tip:"طلقة قوية بطيئة، صوّب على الرأس من أول مرة."},
-    {name:"M249", ar:"رشاش ثقيل M249", cls:"رشاشات ثقيلة", off:[-2, -1, 1, 1, -3, -2], tip:"رش متواصل على الثلج والعربات، اثبت وخلّ الأيم نازل."},
-    {name:"M60", ar:"رشاش ثقيل M60", cls:"رشاشات ثقيلة", off:[-2, -1, 1, 1, -3, -2], tip:"مخزن كبير، زين لتغطية الفريق من متوسط."},
-    {name:"KORD", ar:"رشاش ثقيل KORD", cls:"رشاشات ثقيلة", off:[-1, 0, 1, 1, -3, -1], tip:"دمج عالي وارتداد قوي، اسحب لتحت وانت ترش."},
-    {name:"RPK", ar:"رشاش ثقيل RPK", cls:"رشاشات ثقيلة", off:[-1, 0, 2, 1, -3, -1], tip:"جديد وثابت أكثر، عاملْه مثل رشاش بدمج أعلى."},
-    {name:"Desert Eagle", ar:"مسدس Desert Eagle", cls:"مسدسات", off:[4, 7, 5, 1, -5, 1], tip:"ون تاب بالنقطة الحمراء: سحبة سريعة من الصدر للرأس."},
-    {name:"M500", ar:"مسدس M500", cls:"مسدسات", off:[3, 6, 5, 1, -5, 1], tip:"فيه منظار 2x، ون تاب من متوسط بسحبة حادة."},
-    {name:"G18", ar:"مسدس G18", cls:"مسدسات", off:[4, 6, 3, 0, -4, 3], tip:"رش سريع قريب، تتبع ناعم بلا سحب قوي."},
-    {name:"USP", ar:"مسدس USP", cls:"مسدسات", off:[3, 5, 3, 0, -4, 2], tip:"بداية النزول، صوّب على الرأس وخلّ السحبة خفيفة."},
-    {name:"USP-2", ar:"مسدس USP-2", cls:"مسدسات", off:[3, 5, 3, 0, -4, 2], tip:"مسدسان معًا، رش قريب وسحبة متدرجة."},
-    {name:"M1873", ar:"مسدس شوتقن M1873", cls:"مسدسات", off:[5, 6, 0, -3, -7, 4], tip:"ون تاب قريب جدًا، سحبة قصيرة وحادة."},
-    {name:"Hand Cannon", ar:"مسدس مدفع Hand Cannon", cls:"مسدسات", off:[3, 6, 4, 0, -6, 1], tip:"طلقة ثقيلة بطيئة، صوّب صح من أول طلقة."},
-    {name:"Mini Uzi", ar:"مسدس Mini Uzi", cls:"مسدسات", off:[4, 6, 2, -1, -3, 4], tip:"رش قريب سريع، تتبع سريع وسحبة خفيفة."},
-    {name:"M1917", ar:"مسدس M1917", cls:"مسدسات", off:[3, 5, 3, 0, -4, 2], tip:"ثابت ومتوازن، زين لبداية النزول."},
-    {name:"Crossbow", ar:"قوس Crossbow", cls:"خاصة", off:[-3, -2, 0, 0, -6, -2], tip:"طلقة صامتة تنفجر، صوّب على الجسم واثبت."},
-    {name:"M79", ar:"قاذف قنابل M79", cls:"خاصة", off:[-2, -1, 0, 0, -6, -2], tip:"قنبلة بقوس، صوّب فوق الهدف وخلّها تنزل عليه."},
-    {name:"RGS-50", ar:"قاذف RGS-50", cls:"خاصة", off:[-2, -1, 0, 0, -6, -2], tip:"قذائف بعيدة على الثلج، اثبت الأيم ولا تسحب."},
-    {name:"Treatment Gun", ar:"مسدس علاج Treatment Gun", cls:"خاصة", off:[2, 4, 3, 0, -4, 2], tip:"يعالج صاحبك قريب، تتبع جسمه بلا سحب."},
-    {name:"Flamethrower", ar:"قاذف لهب Flamethrower", cls:"خاصة", off:[3, 5, 1, -2, -4, 3], tip:"نار قريبة متواصلة، تتبع الهدف وانت تتحرك."}
+    {name:"M1887", ar:"شوتقن الون تاب", cls:"شوتقن", off:[6,5,-1,-5,-10,6], tip:"أسرع سحبة لفوق في اللعبة: صوّب على الصدر واسحب سحبة قصيرة وحادة."},
+    {name:"M1014", ar:"شوتقن سريع", cls:"شوتقن", off:[5,5,-1,-5,-8,5], tip:"رش قريب: خلّ الأيم على مستوى الرقبة وكمّل السحب وانت تضرب."},
+    {name:"MAG-7", ar:"شوتقن", cls:"شوتقن", off:[5,5,-1,-5,-9,5], tip:"قريب جدًا يذوب، والسحبة تكون أقصر من M1887."},
+    {name:"MP40", ar:"ملك القريب", cls:"SMG", off:[4,6,2,-1,-2,4], tip:"ضرب متواصل وتتبع: لا تسحب بقوة، خلّ السحبة ناعمة ومتدرجة."},
+    {name:"UMP", ar:"SMG ثابت", cls:"SMG", off:[2,4,4,0,-2,3], tip:"ثباته عالي، ينفع بالنقطة الحمراء و2x في المتوسط."},
+    {name:"MP5", ar:"SMG متوازن", cls:"SMG", off:[2,4,3,0,-2,3], tip:"متوازن بين السرعة والثبات، زين للمبتدئ في الرش."},
+    {name:"Vector", ar:"SMG سريع جدًا", cls:"SMG", off:[4,5,2,-2,-3,4], tip:"طلقاته تخلص بسرعة، فالسحبة لازم تكون من أول طلقة."},
+    {name:"SCAR", ar:"AR ثابت", cls:"AR", off:[0,1,2,2,0,0], tip:"أثبت AR، ارتداده قليل فتقدر تسحب بثقة في المتوسط."},
+    {name:"AK47", ar:"AR قوي وارتداد عالي", cls:"AR", off:[-1,0,2,2,-1,-1], tip:"دمجه عالي وارتداده يرفع الأيم بنفسه، فلا تسحب زيادة."},
+    {name:"M4A1", ar:"AR متوازن", cls:"AR", off:[0,0,2,2,0,0], tip:"خيار آمن لكل المسافات، خصوصًا مع 2x و4x."},
+    {name:"XM8", ar:"AR سريع", cls:"AR", off:[1,1,2,2,0,1], tip:"سرعة ضرب عالية، زين في الرش المتوسط بالنقطة الحمراء."},
+    {name:"Groza", ar:"AR دروب", cls:"AR", off:[0,1,2,1,-1,0], tip:"قوي وثابت، عاملْه مثل SCAR بس بدمج أعلى."},
+    {name:"Woodpecker", ar:"وودبيكر — طلقة طلقة", cls:"ماركسمان", off:[1,5,6,4,-4,0], tip:"لعبه على 2x و4x: طلقات مفردة وسحبة صغيرة لكل طلقة."},
+    {name:"Desert Eagle", ar:"ديقل — ون تاب", cls:"مسدس", off:[4,7,5,1,-5,1], tip:"ون تاب بالنقطة الحمراء: سحبة سريعة من الصدر للرأس."},
+    {name:"M14", ar:"ماركسمان", cls:"ماركسمان", off:[0,2,4,3,-2,0], tip:"دمج عالي من بعيد، العب فيه بسكوب ولا ترش."},
+    {name:"AWM", ar:"قناصة الون شوت", cls:"قناصة", off:[-7,-8,-6,-5,-11,-5], tip:"أبطأ حساسية: الثبات أهم من السرعة، وافتح المنظار على الرأس مباشرة."},
+    {name:"Kar98k", ar:"قناصة سريعة", cls:"قناصة", off:[-6,-7,-5,-4,-8,-4], tip:"أسرع من AWM في الفتح، زين للكويك سكوب."},
+    {name:"M82B", ar:"قناصة ضد الثلج", cls:"قناصة", off:[-5,-6,-4,-2,-6,-3], tip:"يكسر الثلج والعربات، حساسيته أثقل شوي من Kar98k."},
+    {name:"SKS", ar:"قناصة نصف آلية", cls:"قناصة", off:[-2,-1,1,1,-5,-1], tip:"طلقات متتالية بسكوب، تتبّع الهدف ولا تسحب بقوة."}
   ];
 
   var HUDS = [
@@ -785,6 +806,7 @@
   ];
 
   var state = {
+    device:"phone",
     phone:null, style:STYLES[1], finger:FINGERS[1],
     weapon:null, manual:[0,0,0,0,0,0], wClass:"الكل", hudF:3, fix:FIXES[0]
   };
@@ -808,20 +830,44 @@
   }
 
   /* --- company + model pickers --- */
-  var brandSel = $("brandSel"), modelSel = $("modelSel");
+  var brandSel = $("brandSel"), modelSel = $("modelSel"), modelSearch = $("modelSearch");
   var ALL = [];
   BRANDS.forEach(function(b){
-    var o = document.createElement("option");
-    o.value = b.id; o.textContent = b.name;
-    brandSel.appendChild(o);
     b.flat = [];
     b.groups.forEach(function(g){
       g[1].forEach(function(p){
         p.brand = b.name; p.brandId = b.id; p.isApple = !!b.apple; p.group = g[0];
+        p.isTablet = p.tier.indexOf("tab") === 0;
         p.idx = ALL.length; ALL.push(p); b.flat.push(p);
       });
     });
   });
+
+  function deviceMatch(p){
+    return state.device === "tablet" ? p.isTablet : !p.isTablet;
+  }
+  function modelsOf(b){ return b.flat.filter(deviceMatch); }
+  function defaultFor(b){
+    var list = modelsOf(b);
+    var pref = [b.def, "iPad Pro 11 بوصة (الجيل الرابع M2)", "iPad (الجيل العاشر)",
+                "Galaxy Tab S9", "Xiaomi Pad 6", "Redmi Pad Pro", "Lenovo Tab P11",
+                "تابلت أندرويد متوسط"];
+    for (var i = 0; i < pref.length; i++){
+      var hit = list.filter(function(p){ return p.name === pref[i]; })[0];
+      if (hit) return hit;
+    }
+    return list[0];
+  }
+  function fillBrands(){
+    brandSel.innerHTML = "";
+    BRANDS.forEach(function(b){
+      if (!modelsOf(b).length) return;
+      var o = document.createElement("option");
+      o.value = b.id; o.textContent = b.name;
+      brandSel.appendChild(o);
+    });
+    if (state.phone) brandSel.value = state.phone.brandId;
+  }
 
   function dpiFor(p){
     if (p.isApple || p.tier.indexOf("tab") === 0) return null;
@@ -830,6 +876,7 @@
   }
 
   function fillModels(){
+    var q = modelSearch.value.trim().toLowerCase();
     modelSel.innerHTML = "";
     var shown = 0;
     function addGroup(label, phones){
@@ -838,17 +885,37 @@
       phones.forEach(function(p){
         var o = document.createElement("option");
         o.value = p.idx;
-        o.textContent = p.name + " — " + p.note;
+        o.textContent = (q ? p.brand.split(" — ")[0] + " " : "") + p.name + " — " + p.note;
         og.appendChild(o); shown++;
       });
       modelSel.appendChild(og);
     }
-    var b = BRANDS.filter(function(x){ return x.id === brandSel.value; })[0];
-    b.groups.forEach(function(g){ addGroup(g[0], g[1]); });
+    if (q){
+      BRANDS.forEach(function(b){
+        addGroup(b.name, b.flat.filter(function(p){
+          return deviceMatch(p) &&
+            (p.name + " " + p.brand + " " + p.group).toLowerCase().indexOf(q) !== -1;
+        }));
+      });
+      if (!shown){
+        var o = document.createElement("option");
+        o.value = ""; o.textContent = "ما لقينا موديل بهذا الاسم — امسح البحث واختر من القائمة";
+        modelSel.appendChild(o);
+      }
+    } else {
+      var b = BRANDS.filter(function(x){ return x.id === brandSel.value; })[0];
+      if (b) b.groups.forEach(function(g){ addGroup(g[0], g[1].filter(deviceMatch)); });
+    }
     if (state.phone && modelSel.querySelector('option[value="' + state.phone.idx + '"]')){
       modelSel.value = state.phone.idx;
     }
-    $("modelCount").textContent = "عندنا " + ALL.length + " موديل من " + (BRANDS.length - 1) + " شركة — كل موديل مرة وحدة بصيغته الأساسية والبلس، وإذا شركتك مو موجودة اختر «شركة ثانية / حسب الرام».";
+    var total = ALL.filter(deviceMatch).length;
+    var companies = BRANDS.filter(function(b){ return modelsOf(b).length; }).length - 1;
+    $("modelCount").textContent = q
+      ? "لقينا " + shown + " موديل يطابق بحثك من كل الشركات."
+      : (state.device === "tablet"
+          ? "عندنا " + total + " آيباد وتابلت من " + companies + " شركة بكل إصداراتها، وإذا جهازك مو موجود اختر «شركة ثانية / حسب الرام»."
+          : "عندنا " + total + " هاتف من " + companies + " شركة بكل إصداراتها، وإذا هاتفك مو موجود اختر «شركة ثانية / حسب الرام».");
   }
 
   function pickPhone(p){
@@ -857,11 +924,12 @@
     render();
   }
   brandSel.addEventListener("change", function(){
+    modelSearch.value = "";
     var b = BRANDS.filter(function(x){ return x.id === brandSel.value; })[0];
-    var def = b.flat.filter(function(p){ return p.name === b.def; })[0] || b.flat[0];
-    state.phone = def; state.manual = [0,0,0,0,0,0];
+    state.phone = defaultFor(b); state.manual = [0,0,0,0,0,0];
     fillModels(); render();
   });
+  modelSearch.addEventListener("input", fillModels);
   modelSel.addEventListener("change", function(){
     if (modelSel.value === "") return;
     pickPhone(ALL[+modelSel.value]);
@@ -869,7 +937,12 @@
   });
 
   state.phone = ALL.filter(function(p){ return p.name === "iPhone 13"; })[0];
+  fillBrands();
   fillModels();
+  $("phoneCount").textContent =
+    ALL.filter(function(p){ return !p.isTablet; }).length + " موديل هاتف";
+  $("tabletCount").textContent =
+    ALL.filter(function(p){ return p.isTablet; }).length + " آيباد وتابلت";
 
   /* --- style / finger pickers --- */
   function buildOpts(el, items, current, onPick, withDesc){
@@ -910,10 +983,9 @@
 
   function copyText(text, btn, doneLabel){
     function done(){
-      if (!btn.dataset.label) btn.dataset.label = btn.textContent;
+      var old = btn.textContent;
       btn.textContent = doneLabel; btn.classList.add("done");
-      clearTimeout(btn._copyTimer);
-      btn._copyTimer = setTimeout(function(){ btn.textContent = btn.dataset.label; btn.classList.remove("done"); }, 1600);
+      setTimeout(function(){ btn.textContent = old; btn.classList.remove("done"); }, 1600);
     }
     if (navigator.clipboard && navigator.clipboard.writeText){
       navigator.clipboard.writeText(text).then(done, function(){ fallback(); });
@@ -937,7 +1009,7 @@
   });
 
   /* --- weapons --- */
-  var classes = ["الكل","رشاشات","SMG","شوتقن","قناصات","ماركسمان","رشاشات ثقيلة","مسدسات","خاصة"];
+  var classes = ["الكل","شوتقن","SMG","AR","ماركسمان","مسدس","قناصة"];
   var wClassOpts = $("wClassOpts");
   classes.forEach(function(c){
     var b = document.createElement("button");
@@ -994,7 +1066,7 @@
       html += '<tr' + (s === state.style ? ' class="hl"' : "") + "><th>" + s.name + "<br><small style='color:var(--muted)'>" + s.desc + "</small></th>";
       for (var i=0;i<6;i++){
         var v = clamp(state.phone.base[i] + s.off[i] + state.finger.off[i] + (state.weapon ? state.weapon.off[i] : 0));
-        html += '<td><b class="num">' + v + "</b></td>";
+        html += '<td data-label="' + LABELS[i][0] + '"><b class="num">' + v + "</b></td>";
       }
       html += "</tr>";
     });
@@ -1025,7 +1097,7 @@
         "<h3>" + h.name + "</h3><p>" + h.desc + "</p>" +
         '<div class="code"><code>' + h.code + '</code><button class="copy">انسخ</button></div>';
       card.querySelector(".copy").addEventListener("click", function(){
-        copyText(h.code, this, "اننسخ");
+        copyText(h.code, this, "تم ✓");
       });
       grid.appendChild(card);
     });
@@ -1073,7 +1145,60 @@
     renderStyleTable();
   }
 
-  render();
+  /* --- هاتف أو آيباد --- */
+  function setDevice(type, scroll){
+    state.device = type;
+    Array.prototype.forEach.call(document.querySelectorAll("[data-device]"), function(btn){
+      btn.setAttribute("aria-pressed", btn.getAttribute("data-device") === type ? "true" : "false");
+    });
+    var tablet = type === "tablet";
+    $("calcTitle").textContent = tablet ? "اختر آيبادك وأسلوب لعبك" : "اختر هاتفك وأسلوب لعبك";
+    $("modelLabel").textContent = tablet ? "موديل الآيباد / التابلت" : "موديل الهاتف";
+    modelSearch.placeholder = tablet
+      ? "مثال: آيباد برو أو Tab S9 أو Pad 6"
+      : "مثال: S23 أو آيفون 13 أو Note 13";
+    modelSearch.value = "";
+    if (!state.phone || !deviceMatch(state.phone)){
+      var b = state.phone
+        ? BRANDS.filter(function(x){ return x.id === state.phone.brandId; })[0]
+        : BRANDS[0];
+      if (!b || !modelsOf(b).length) b = BRANDS[0];
+      state.phone = defaultFor(b);
+      state.manual = [0,0,0,0,0,0];
+    }
+    fillBrands();
+    brandSel.value = state.phone.brandId;
+    fillModels();
+    render();
+    if (scroll){
+      var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      $("calc").scrollIntoView({behavior: reduce ? "auto" : "smooth", block: "start"});
+    }
+  }
+  Array.prototype.forEach.call(document.querySelectorAll("[data-device]"), function(btn){
+    btn.addEventListener("click", function(){
+      setDevice(btn.getAttribute("data-device"), btn.hasAttribute("data-scroll"));
+    });
+  });
+
+  /* --- تعليم القسم الحالي في شريط التنقّل --- */
+  var navLinks = Array.prototype.slice.call(document.querySelectorAll(".hudnav a"));
+  if ("IntersectionObserver" in window){
+    var spy = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if (!en.isIntersecting) return;
+        navLinks.forEach(function(a){
+          a.classList.toggle("active", a.getAttribute("href") === "#" + en.target.id);
+        });
+      });
+    }, {rootMargin: "-35% 0px -55% 0px"});
+    navLinks.forEach(function(a){
+      var sec = document.querySelector(a.getAttribute("href"));
+      if (sec) spy.observe(sec);
+    });
+  }
+
+  setDevice("phone", false);
   renderHuds();
   renderFix();
 })();
