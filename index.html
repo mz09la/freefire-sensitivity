@@ -6,7 +6,7 @@
 <meta name="color-scheme" content="light dark" />
 <link rel="icon" href="data:," />
 <title>حساسية فري فاير — أرقام لكل هاتف وسلاح وأسلوب لعب</title>
-<meta name="description" content="حساسية فري فاير من 0 إلى 200 لجميع الهواتف: آيفون 7 إلى 18 وكل أندرويد، بأرقام لكل سلاح وكل أسلوب لعب، وأشهر أكواد الكنترول HUD." />
+<meta name="description" content="حساسية فري فاير من 0 إلى 200 لجميع الشركات وجميع إصدارات هواتفها وآيباداتها وتابلتاتها: آيفون وآيباد وسامسونج وشاومي وأوبو وفيفو وهواوي وكل أندرويد، بأرقام لكل سلاح وكل أسلوب لعب، وأشهر أكواد الكنترول HUD." />
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Changa:wght@500;600;700;800&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
@@ -168,8 +168,9 @@
     <h1>حساسية فري فاير <span class="hot">المضبوطة</span></h1>
     <p>أغلب مشاكل لاعبين فري فاير من الحساسية. اختر هاتفك وأسلوب لعبك وسلاحك، وخذ أرقامًا جاهزة على مقياس <span class="num">0–200</span> الجديد — بلا تخبيص وبلا نسخ أرقام غيرك.</p>
     <div class="chips">
-      <span class="chip">آيفون 7 إلى 18</span>
-      <span class="chip">كل هواتف أندرويد</span>
+      <span class="chip">كل الشركات</span>
+      <span class="chip">آيفون وآيباد بكل إصداراتها</span>
+      <span class="chip">سامسونج وشاومي وكل أندرويد</span>
       <span class="chip">أرقام لكل سلاح</span>
       <span class="chip">أكواد كنترول HUD</span>
     </div>
@@ -181,29 +182,22 @@
   <!-- 1: phone + style -->
   <section id="calc">
     <div class="sec-head"><span class="step">1</span><h2>اختر هاتفك وأسلوب لعبك</h2></div>
-    <p class="sec-sub">الهاتف الضعيف والشاشة <span class="num">60Hz</span> يحتاجان حساسية أعلى لتعويض بطء الاستجابة، والهاتف القوي <span class="num">120Hz</span> يحتاج أقل حتى ما يطير الأيم فوق الرأس. عشان كذا الأرقام تتغير من هاتف لهاتف.</p>
+    <p class="sec-sub">اختر الشركة وبعدها موديل هاتفك أو آيبادك بالضبط — عندنا جميع الشركات وجميع إصدارات هواتفها وآيباداتها وتابلتاتها، أو ابحث باسم الموديل على طول. الهاتف الضعيف والشاشة <span class="num">60Hz</span> يحتاجان حساسية أعلى لتعويض بطء الاستجابة، والهاتف القوي <span class="num">120Hz</span> يحتاج أقل حتى ما يطير الأيم فوق الرأس، وعشان كذا الأرقام تتغير من موديل لموديل.</p>
 
     <div class="card">
-      <div class="tabs" role="group" aria-label="نوع الهاتف">
-        <button class="tab" id="tabIphone" aria-pressed="true">آيفون</button>
-        <button class="tab" id="tabAndroid" aria-pressed="false">أندرويد</button>
+      <div class="grid2">
+        <div>
+          <label class="fld" for="brandSel">الشركة</label>
+          <select id="brandSel"></select>
+        </div>
+        <div>
+          <label class="fld" for="modelSearch">ابحث عن موديلك</label>
+          <input type="search" id="modelSearch" placeholder="مثال: S23 أو آيباد برو أو Note 13" aria-label="ابحث عن موديل الهاتف أو الآيباد" />
+        </div>
       </div>
-
-      <div id="iphoneBox">
-        <label class="fld" for="iphoneSel">موديل الآيفون</label>
-        <select id="iphoneSel"></select>
-      </div>
-
-      <div id="androidBox" hidden>
-        <label class="fld">رام الهاتف</label>
-        <div class="opts" id="ramOpts" role="group" aria-label="رام الهاتف"></div>
-        <label class="fld" for="brandSel">شركة الهاتف</label>
-        <select id="brandSel">
-          <option>سامسونج</option><option>شاومي / ريدمي / بوكو</option><option>أوبو / ريلمي</option>
-          <option>فيفو / آيكو</option><option>إنفينيكس / تكنو</option><option>هواوي / هونر</option>
-          <option>ون بلس</option><option>غيرها</option>
-        </select>
-      </div>
+      <label class="fld" for="modelSel">موديل الهاتف / الآيباد / التابلت</label>
+      <select id="modelSel"></select>
+      <p class="note" id="modelCount" style="margin-top:8px"></p>
 
       <div class="grid2">
         <div>
@@ -329,59 +323,135 @@
 
   /* Base numbers per phone tier: [عام, نقطة حمراء, 2x, 4x, قناصة, نظرة حرة] */
   var TIER = {
-    old:    [192,186,172,154,96,144],  /* آيفون قديم / شاشة صغيرة 60Hz */
-    mid60:  [186,180,166,148,90,138],  /* آيفون X إلى 11 */
-    new60:  [178,172,158,142,86,132],  /* آيفون 12-16 العادي 60Hz */
-    pro120: [168,163,150,134,80,124],  /* آيفون برو 120Hz */
-    flag:   [163,158,146,130,77,119]   /* آيفون 17 و18 — 120Hz للكل */
+    old:    [192,186,172,154,96,144],
+    mid60:  [186,180,166,148,90,138],
+    new60:  [178,172,158,142,86,132],
+    pro120: [168,163,150,134,80,124],
+    flag:   [163,158,146,130,77,119],
+    tabOld: [184,178,164,148,90,136],
+    tab:    [172,167,154,138,82,128],
+    tabPro: [160,155,143,128,76,118]
   };
+  var TIER_NOTE = {
+    old:"60Hz — هاتف أقدم / اقتصادي", mid60:"60Hz — فئة متوسطة",
+    new60:"60–90Hz — فئة متوسطة قوية", pro120:"120Hz — فلاجشيب",
+    flag:"120Hz — أحدث فلاجشيب", tabOld:"شاشة كبيرة — إصدار أقدم",
+    tab:"شاشة كبيرة", tabPro:"120Hz — شاشة كبيرة"
+  };
+  var TIER_FIRE = {old:43, mid60:46, new60:46, pro120:45, flag:46, tabOld:54, tab:52, tabPro:50};
 
-  function ip(name, tier, fire, note){ return {name:name, base:TIER[tier], fire:fire, note:note, dpi:null}; }
-  var IPHONES = [
-    ["آيفون 7 و 8", [
-      ip("iPhone 7","old",43,"شاشة صغيرة 60Hz"), ip("iPhone 7 Plus","old",46,"شاشة أكبر 60Hz"),
-      ip("iPhone 8","old",43,"شاشة صغيرة 60Hz"), ip("iPhone 8 Plus","old",46,"شاشة أكبر 60Hz"),
-      ip("iPhone SE (الجيل الثاني والثالث)","old",43,"شاشة صغيرة 60Hz")
-    ]],
-    ["آيفون X و 11", [
-      ip("iPhone X","mid60",45,"60Hz"), ip("iPhone XR","mid60",47,"60Hz"),
-      ip("iPhone XS","mid60",45,"60Hz"), ip("iPhone XS Max","mid60",48,"60Hz"),
-      ip("iPhone 11","mid60",47,"60Hz"), ip("iPhone 11 Pro","mid60",45,"60Hz"),
-      ip("iPhone 11 Pro Max","mid60",48,"60Hz")
-    ]],
-    ["آيفون 12 و 13", [
-      ip("iPhone 12 mini","new60",43,"شاشة صغيرة 60Hz"), ip("iPhone 12","new60",46,"60Hz"),
-      ip("iPhone 12 Pro","new60",46,"60Hz"), ip("iPhone 12 Pro Max","new60",48,"60Hz"),
-      ip("iPhone 13 mini","new60",43,"شاشة صغيرة 60Hz"), ip("iPhone 13","new60",46,"60Hz"),
-      ip("iPhone 13 Pro","pro120",45,"120Hz ProMotion"), ip("iPhone 13 Pro Max","pro120",47,"120Hz ProMotion")
-    ]],
-    ["آيفون 14 و 15", [
-      ip("iPhone 14","new60",46,"60Hz"), ip("iPhone 14 Plus","new60",48,"60Hz"),
-      ip("iPhone 14 Pro","pro120",45,"120Hz ProMotion"), ip("iPhone 14 Pro Max","pro120",47,"120Hz ProMotion"),
-      ip("iPhone 15","new60",46,"60Hz"), ip("iPhone 15 Plus","new60",48,"60Hz"),
-      ip("iPhone 15 Pro","pro120",45,"120Hz ProMotion"), ip("iPhone 15 Pro Max","pro120",47,"120Hz ProMotion")
-    ]],
-    ["آيفون 16", [
-      ip("iPhone 16e","new60",45,"60Hz"), ip("iPhone 16","new60",46,"60Hz"),
-      ip("iPhone 16 Plus","new60",48,"60Hz"),
-      ip("iPhone 16 Pro","pro120",45,"120Hz ProMotion"), ip("iPhone 16 Pro Max","pro120",47,"120Hz ProMotion")
-    ]],
-    ["آيفون 17 و 18", [
-      ip("iPhone 17","flag",46,"120Hz ProMotion"), ip("iPhone Air","flag",46,"120Hz ProMotion"),
-      ip("iPhone 17 Pro","flag",45,"120Hz ProMotion"), ip("iPhone 17 Pro Max","flag",47,"120Hz ProMotion"),
-      ip("iPhone 18","flag",46,"120Hz ProMotion"), ip("iPhone 18 Pro","flag",45,"120Hz ProMotion"),
-      ip("iPhone 18 Pro Max","flag",47,"120Hz ProMotion")
-    ]]
-  ];
+  function M(name, tier, fire, note){
+    var f = fire || TIER_FIRE[tier];
+    if (tier.indexOf("tab") !== 0 && /(Ultra|Max|Plus|Fold|\+)/.test(name)) f += 2;
+    return {name:name, base:TIER[tier], tier:tier, fire:f, note:note || TIER_NOTE[tier]};
+  }
+  function grp(label, tier, fire, note, names){
+    return [label, names.map(function(n){
+      return Array.isArray(n) ? M(n[0], n[1] || tier, n[2] || fire, n[3] || (n[1] && n[1] !== tier ? null : note)) : M(n, tier, fire, note);
+    })];
+  }
 
-  var ANDROID = [
-    {name:"أندرويد 2GB رام", base:[194,188,176,158,98,146], fire:45, note:"هاتف ضعيف — جرافيك ناعم Smooth", dpi:"440–480"},
-    {name:"أندرويد 3GB رام", base:[190,184,170,152,94,142], fire:45, note:"هاتف اقتصادي", dpi:"440–480"},
-    {name:"أندرويد 4GB رام", base:[185,179,164,146,90,137], fire:46, note:"فئة متوسطة", dpi:"460–500"},
-    {name:"أندرويد 6GB رام", base:[178,172,158,142,86,131], fire:47, note:"فئة متوسطة قوية", dpi:"480–540"},
-    {name:"أندرويد 8GB رام", base:[171,166,152,136,82,126], fire:47, note:"هاتف قوي", dpi:"الافتراضي أو 500–560"},
-    {name:"أندرويد 12GB رام وأكثر", base:[165,160,147,131,78,120], fire:47, note:"فلاجشيب / هاتف ألعاب", dpi:"خله على الافتراضي"},
-    {name:"آيباد / تابلت", base:[172,167,154,138,82,128], fire:52, note:"شاشة كبيرة", dpi:null}
+  /* جميع الشركات وجميع إصدارات هواتفها وآيباداتها وتابلتاتها */
+  var BRANDS = [
+  {id:"apple", name:"آبل — آيفون وآيباد", apple:true, def:"iPhone 13", groups:[
+    grp("آيفون 7 و 8 و SE","old",43,"شاشة صغيرة 60Hz",["iPhone 7",["iPhone 7 Plus","old",46],["iPhone 8"],["iPhone 8 Plus","old",46],"iPhone SE (الجيل الثاني)","iPhone SE (الجيل الثالث)"]),
+    grp("آيفون X و 11","mid60",45,"60Hz",["iPhone X",["iPhone XR","mid60",47],"iPhone XS",["iPhone XS Max","mid60",48],["iPhone 11","mid60",47],"iPhone 11 Pro",["iPhone 11 Pro Max","mid60",48]]),
+    grp("آيفون 12 و 13","new60",46,"60Hz",[["iPhone 12 mini","new60",43],"iPhone 12","iPhone 12 Pro","iPhone 12 Pro Max",["iPhone 13 mini","new60",43],"iPhone 13",["iPhone 13 Pro","pro120",45],["iPhone 13 Pro Max","pro120",45]]),
+    grp("آيفون 14 و 15","new60",46,"60Hz",["iPhone 14","iPhone 14 Plus",["iPhone 14 Pro","pro120",45],["iPhone 14 Pro Max","pro120",45],"iPhone 15","iPhone 15 Plus",["iPhone 15 Pro","pro120",45],["iPhone 15 Pro Max","pro120",45]]),
+    grp("آيفون 16","new60",46,"60Hz",[["iPhone 16e","new60",45],"iPhone 16","iPhone 16 Plus",["iPhone 16 Pro","pro120",45],["iPhone 16 Pro Max","pro120",45]]),
+    grp("آيفون 17 و 18","flag",46,"120Hz ProMotion",["iPhone 17","iPhone Air",["iPhone 17 Pro","flag",45],["iPhone 17 Pro Max","flag",45],"iPhone 18",["iPhone 18 Pro","flag",45],["iPhone 18 Pro Max","flag",45]]),
+    grp("آيباد الأساسي","tabOld",54,null,["iPad (الجيل الخامس)","iPad (الجيل السادس)","iPad (الجيل السابع)","iPad (الجيل الثامن)","iPad (الجيل التاسع)",["iPad (الجيل العاشر)","tab",52],["iPad (الجيل الحادي عشر A16)","tab",52]]),
+    grp("آيباد Air","tabOld",52,null,["iPad Air 3",["iPad Air 4","tab"],["iPad Air 5 (M1)","tab"],["iPad Air 11 بوصة (M2)","tab"],["iPad Air 13 بوصة (M2)","tab",50],["iPad Air 11 بوصة (M3)","tab"],["iPad Air 13 بوصة (M3)","tab",50],["iPad Air 11 بوصة (M4)","tab"],["iPad Air 13 بوصة (M4)","tab",50]]),
+    grp("آيباد mini","tabOld",48,null,["iPad mini 4","iPad mini 5",["iPad mini 6","tab",48],["iPad mini 7 (A17 Pro)","tab",48]]),
+    grp("آيباد Pro","tab",50,null,["iPad Pro 9.7 بوصة","iPad Pro 10.5 بوصة",["iPad Pro 11 بوصة (الجيل الأول)","tabPro"],["iPad Pro 11 بوصة (الجيل الثاني)","tabPro"],["iPad Pro 11 بوصة (الجيل الثالث M1)","tabPro"],["iPad Pro 11 بوصة (الجيل الرابع M2)","tabPro"],["iPad Pro 11 بوصة (M4)","tabPro"],["iPad Pro 11 بوصة (M5)","tabPro"],["iPad Pro 12.9 بوصة (الجيل الأول)","tabOld",50],["iPad Pro 12.9 بوصة (الجيل الثاني)","tabOld",50],["iPad Pro 12.9 بوصة (الجيل الثالث)","tabPro",48],["iPad Pro 12.9 بوصة (الجيل الرابع)","tabPro",48],["iPad Pro 12.9 بوصة (الجيل الخامس M1)","tabPro",48],["iPad Pro 12.9 بوصة (الجيل السادس M2)","tabPro",48],["iPad Pro 13 بوصة (M4)","tabPro",48],["iPad Pro 13 بوصة (M5)","tabPro",48]])
+  ]},
+  {id:"samsung", name:"سامسونج", def:"Galaxy A55", groups:[
+    grp("Galaxy S — الأقدم","old",45,null,["Galaxy S8","Galaxy S8+","Galaxy S9","Galaxy S9+",["Galaxy S10e","mid60"],["Galaxy S10","mid60"],["Galaxy S10+","mid60"]]),
+    grp("Galaxy S20 و S21","new60",46,null,["Galaxy S20","Galaxy S20+",["Galaxy S20 Ultra","pro120"],"Galaxy S20 FE","Galaxy S21","Galaxy S21+",["Galaxy S21 Ultra","pro120"],"Galaxy S21 FE"]),
+    grp("Galaxy S22 و S23","pro120",45,null,["Galaxy S22","Galaxy S22+","Galaxy S22 Ultra","Galaxy S23","Galaxy S23+","Galaxy S23 Ultra",["Galaxy S23 FE","new60"]]),
+    grp("Galaxy S24 و S25 و S26","flag",45,null,["Galaxy S24","Galaxy S24+","Galaxy S24 Ultra",["Galaxy S24 FE","pro120"],"Galaxy S25","Galaxy S25+","Galaxy S25 Edge","Galaxy S25 Ultra",["Galaxy S25 FE","pro120"],"Galaxy S26","Galaxy S26+","Galaxy S26 Ultra"]),
+    grp("Galaxy Note","mid60",47,null,["Galaxy Note 8","Galaxy Note 9",["Galaxy Note 10","new60"],["Galaxy Note 10+","new60"],["Galaxy Note 20","new60"],["Galaxy Note 20 Ultra","pro120"]]),
+    grp("Galaxy Z — قابل للطي","pro120",46,null,["Galaxy Z Fold","Galaxy Z Fold2","Galaxy Z Fold3","Galaxy Z Fold4","Galaxy Z Fold5","Galaxy Z Fold6",["Galaxy Z Fold7","flag"],["Galaxy Z Fold8","flag"],"Galaxy Z Flip","Galaxy Z Flip3","Galaxy Z Flip4","Galaxy Z Flip5","Galaxy Z Flip6",["Galaxy Z Flip7","flag"],["Galaxy Z Flip7 FE","new60"],["Galaxy Z Flip8","flag"]]),
+    grp("Galaxy A — اقتصادي","old",45,null,["Galaxy A10","Galaxy A10s","Galaxy A11","Galaxy A12","Galaxy A13","Galaxy A14",["Galaxy A15","mid60"],["Galaxy A16","mid60"],["Galaxy A17","mid60"],"Galaxy A20","Galaxy A21s","Galaxy A22","Galaxy A23","Galaxy A24",["Galaxy A25","mid60"],["Galaxy A26","mid60"],"Galaxy A30","Galaxy A31"]),
+    grp("Galaxy A — متوسط","mid60",46,null,["Galaxy A32","Galaxy A33","Galaxy A34","Galaxy A35",["Galaxy A36","new60"],"Galaxy A50","Galaxy A51","Galaxy A52","Galaxy A52s","Galaxy A53","Galaxy A54","Galaxy A55",["Galaxy A56","new60"],["Galaxy A57","new60"],"Galaxy A70","Galaxy A71","Galaxy A72","Galaxy A73","Galaxy A80"]),
+    grp("Galaxy M و F","mid60",46,null,["Galaxy M12","Galaxy M13","Galaxy M14","Galaxy M15","Galaxy M21","Galaxy M22","Galaxy M23","Galaxy M30s","Galaxy M31","Galaxy M32","Galaxy M33","Galaxy M34","Galaxy M35","Galaxy M51","Galaxy M52","Galaxy M53","Galaxy M54","Galaxy M55","Galaxy M56","Galaxy F12","Galaxy F13","Galaxy F14","Galaxy F15","Galaxy F22","Galaxy F23","Galaxy F34","Galaxy F41","Galaxy F42","Galaxy F54","Galaxy F55"]),
+    grp("Galaxy Tab — تابلت","tab",52,null,[["Galaxy Tab A7","tabOld"],["Galaxy Tab A8","tabOld"],"Galaxy Tab A9","Galaxy Tab A9+",["Galaxy Tab S6 Lite","tabOld"],["Galaxy Tab S7","tabPro"],["Galaxy Tab S7+","tabPro",50],"Galaxy Tab S7 FE",["Galaxy Tab S8","tabPro"],["Galaxy Tab S8+","tabPro",50],["Galaxy Tab S8 Ultra","tabPro",50],["Galaxy Tab S9","tabPro"],["Galaxy Tab S9+","tabPro",50],["Galaxy Tab S9 Ultra","tabPro",50],"Galaxy Tab S9 FE","Galaxy Tab S9 FE+",["Galaxy Tab S10+","tabPro",50],["Galaxy Tab S10 Ultra","tabPro",50],"Galaxy Tab S10 FE","Galaxy Tab S10 FE+",["Galaxy Tab S11","tabPro"],["Galaxy Tab S11 Ultra","tabPro",50]])
+  ]},
+  {id:"xiaomi", name:"شاومي / ريدمي / بوكو", def:"Redmi Note 13", groups:[
+    grp("Xiaomi — فلاجشيب","pro120",45,null,[["Xiaomi Mi 8","old"],["Xiaomi Mi 9","mid60"],["Xiaomi Mi 9T","mid60"],["Xiaomi Mi 10","new60"],["Xiaomi Mi 10T","new60"],["Xiaomi Mi 10T Pro","new60"],["Xiaomi 11","new60"],["Xiaomi 11 Lite","mid60"],["Xiaomi 11T","new60"],"Xiaomi 11T Pro","Xiaomi 12","Xiaomi 12 Pro",["Xiaomi 12 Lite","new60"],["Xiaomi 12T","new60"],"Xiaomi 12T Pro","Xiaomi 13","Xiaomi 13 Pro",["Xiaomi 13 Lite","new60"],["Xiaomi 13T","new60"],"Xiaomi 13T Pro",["Xiaomi 14","flag"],["Xiaomi 14 Pro","flag"],["Xiaomi 14 Ultra","flag"],["Xiaomi 14T","pro120"],["Xiaomi 14T Pro","flag"],["Xiaomi 15","flag"],["Xiaomi 15 Pro","flag"],["Xiaomi 15 Ultra","flag"],["Xiaomi 15T","pro120"],["Xiaomi 15T Pro","flag"],["Xiaomi 17","flag"],["Xiaomi 17 Pro","flag"],["Xiaomi 17 Pro Max","flag"],["Xiaomi 17 Ultra","flag"],["Xiaomi 18","flag"],["Xiaomi 18 Pro","flag"]]),
+    grp("Redmi Note","mid60",46,null,[["Redmi Note 7","old"],["Redmi Note 8","old"],["Redmi Note 8 Pro","old"],["Redmi Note 9","old"],["Redmi Note 9 Pro","mid60"],"Redmi Note 10","Redmi Note 10 Pro","Redmi Note 11","Redmi Note 11 Pro",["Redmi Note 12","new60"],["Redmi Note 12 Pro","new60"],"Redmi Note 13",["Redmi Note 13 Pro","new60"],["Redmi Note 13 Pro+","new60"],["Redmi Note 14","new60"],["Redmi Note 14 Pro","new60"],["Redmi Note 14 Pro+","pro120"],["Redmi Note 15","new60"],["Redmi Note 15 Pro","new60"],["Redmi Note 15 Pro+","pro120"]]),
+    grp("Redmi — اقتصادي","old",45,null,["Redmi 8","Redmi 9","Redmi 9A","Redmi 9C","Redmi 10","Redmi 10C",["Redmi 12","mid60"],"Redmi 12C",["Redmi 13","mid60"],"Redmi 13C","Redmi 14C",["Redmi 15","mid60"],"Redmi 15C","Redmi A1","Redmi A2","Redmi A3","Redmi A4","Redmi A5"]),
+    grp("Poco","new60",46,null,[["Poco F3","pro120"],["Poco F4","pro120"],"Poco F5","Poco F6",["Poco F6 Pro","pro120"],"Poco F7",["Poco F7 Pro","pro120"],["Poco F7 Ultra","flag"],["Poco X3","mid60"],["Poco X3 Pro","mid60"],"Poco X4 Pro","Poco X5","Poco X5 Pro","Poco X6","Poco X6 Pro","Poco X7","Poco X7 Pro",["Poco M3","old"],["Poco M4 Pro","mid60"],["Poco M5","mid60"],"Poco M6 Pro","Poco M7 Pro",["Poco C40","old"],["Poco C65","old"],["Poco C75","mid60"]]),
+    grp("تابلت شاومي وريدمي وبوكو","tab",52,null,["Xiaomi Pad 5",["Xiaomi Pad 6","tabPro"],["Xiaomi Pad 6 Pro","tabPro"],["Xiaomi Pad 7","tabPro"],["Xiaomi Pad 7 Pro","tabPro"],["Xiaomi Pad 8","tabPro"],"Redmi Pad","Redmi Pad SE","Redmi Pad Pro","Redmi Pad 2","Poco Pad"])
+  ]},
+  {id:"oppo", name:"أوبو / ريلمي", def:"Oppo Reno 12", groups:[
+    grp("Oppo Find — فلاجشيب","pro120",45,null,["Oppo Find X2","Oppo Find X3 Pro","Oppo Find X5","Oppo Find X5 Pro","Oppo Find X6 Pro","Oppo Find X7",["Oppo Find X7 Ultra","flag"],["Oppo Find X8","flag"],["Oppo Find X8 Pro","flag"],["Oppo Find X9","flag"],["Oppo Find X9 Pro","flag"],"Oppo Find N","Oppo Find N2 Flip","Oppo Find N3","Oppo Find N3 Flip",["Oppo Find N5","flag"]]),
+    grp("Oppo Reno","new60",46,null,[["Oppo Reno 4","mid60"],["Oppo Reno 5","mid60"],["Oppo Reno 6","mid60"],["Oppo Reno 7","mid60"],"Oppo Reno 8","Oppo Reno 8 Pro","Oppo Reno 10","Oppo Reno 10 Pro","Oppo Reno 11","Oppo Reno 11 Pro","Oppo Reno 12","Oppo Reno 12 Pro","Oppo Reno 13","Oppo Reno 13 Pro",["Oppo Reno 14","pro120"],["Oppo Reno 14 Pro","pro120"],["Oppo Reno 15","pro120"],["Oppo Reno 15 Pro","pro120"]]),
+    grp("Oppo A و K و F","mid60",46,null,[["Oppo A15","old"],["Oppo A16","old"],["Oppo A17","old"],"Oppo A38",["Oppo A53","old"],"Oppo A54","Oppo A57","Oppo A58","Oppo A60","Oppo A74","Oppo A76","Oppo A77","Oppo A78","Oppo A79","Oppo A80","Oppo A96","Oppo A98","Oppo K10","Oppo K11",["Oppo K12","new60"],["Oppo K13","new60"],"Oppo F19","Oppo F21 Pro","Oppo F25 Pro","Oppo F27 Pro","Oppo F29"]),
+    grp("Realme GT","pro120",45,null,["Realme GT","Realme GT Neo2","Realme GT2","Realme GT2 Pro","Realme GT3","Realme GT5","Realme GT6",["Realme GT7","flag"],["Realme GT7 Pro","flag"],["Realme GT 8 Pro","flag"]]),
+    grp("Realme — سلسلة الأرقام","mid60",46,null,["Realme 8","Realme 8 Pro","Realme 9","Realme 9 Pro+",["Realme 10","new60"],["Realme 10 Pro+","new60"],["Realme 11","new60"],["Realme 11 Pro+","new60"],["Realme 12 Pro+","new60"],["Realme 13 Pro+","new60"],["Realme 14 Pro+","pro120"],["Realme 15 Pro+","pro120"]]),
+    grp("Realme Narzo و C","old",45,null,["Realme Narzo 50","Realme Narzo 60","Realme Narzo 70","Realme Narzo 80","Realme C11","Realme C21","Realme C25","Realme C30","Realme C33","Realme C35",["Realme C53","mid60"],["Realme C55","mid60"],["Realme C61","mid60"],["Realme C63","mid60"],["Realme C65","mid60"],["Realme C67","mid60"],["Realme C75","mid60"]]),
+    grp("تابلت أوبو وريلمي","tab",52,null,["Oppo Pad","Oppo Pad 2","Oppo Pad Air",["Oppo Pad 3 Pro","tabPro"],["Oppo Pad 4 Pro","tabPro"],"Realme Pad","Realme Pad Mini","Realme Pad 2"])
+  ]},
+  {id:"vivo", name:"فيفو / آيكو", def:"Vivo V40", groups:[
+    grp("Vivo X — فلاجشيب","pro120",45,null,["Vivo X50","Vivo X60","Vivo X70 Pro","Vivo X80","Vivo X80 Pro","Vivo X90","Vivo X90 Pro",["Vivo X100","flag"],["Vivo X100 Pro","flag"],["Vivo X200","flag"],["Vivo X200 Pro","flag"],["Vivo X200 FE","pro120"],["Vivo X300","flag"],["Vivo X300 Pro","flag"],"Vivo X Fold","Vivo X Fold3 Pro",["Vivo X Fold5","flag"]]),
+    grp("Vivo V","new60",46,null,[["Vivo V20","mid60"],["Vivo V21","mid60"],["Vivo V23","mid60"],"Vivo V25","Vivo V27","Vivo V29","Vivo V30","Vivo V30 Pro","Vivo V40","Vivo V40 Pro","Vivo V50","Vivo V50 Lite",["Vivo V60","pro120"]]),
+    grp("Vivo Y و T","mid60",46,null,[["Vivo Y11","old"],["Vivo Y12","old"],["Vivo Y15","old"],["Vivo Y16","old"],["Vivo Y17s","old"],["Vivo Y20","old"],"Vivo Y21","Vivo Y22","Vivo Y27","Vivo Y28","Vivo Y33","Vivo Y35","Vivo Y36","Vivo Y56","Vivo Y75",["Vivo Y100","new60"],["Vivo Y200","new60"],"Vivo T1","Vivo T2","Vivo T3","Vivo T4"]),
+    grp("iQOO — ألعاب","pro120",45,null,["iQOO 7","iQOO 8","iQOO 9","iQOO 10","iQOO 11","iQOO 12",["iQOO 13","flag"],["iQOO 15","flag"],["iQOO Neo6","new60"],["iQOO Neo7","new60"],["iQOO Neo8","new60"],"iQOO Neo9","iQOO Neo10",["iQOO Z6","mid60"],["iQOO Z7","mid60"],["iQOO Z7 Pro","new60"],["iQOO Z9","new60"],["iQOO Z9 Turbo","new60"],["iQOO Z10","new60"]]),
+    grp("تابلت فيفو وآيكو","tab",52,null,["Vivo Pad","Vivo Pad2",["Vivo Pad3 Pro","tabPro"],["Vivo Pad5 Pro","tabPro"],"iQOO Pad",["iQOO Pad2 Pro","tabPro"]])
+  ]},
+  {id:"infinix", name:"إنفينيكس / تكنو / آيتل", def:"Infinix Hot 40", groups:[
+    grp("Infinix Hot و Smart","mid60",46,null,[["Infinix Hot 10","old"],["Infinix Hot 11","old"],["Infinix Hot 12","old"],"Infinix Hot 20","Infinix Hot 30","Infinix Hot 30i","Infinix Hot 40","Infinix Hot 40 Pro",["Infinix Hot 50","new60"],["Infinix Hot 50 Pro+","new60"],["Infinix Hot 60","new60"],["Infinix Hot 60 Pro+","new60"],["Infinix Smart 5","old"],["Infinix Smart 6","old"],["Infinix Smart 7","old"],["Infinix Smart 8","old"],"Infinix Smart 9","Infinix Smart 10"]),
+    grp("Infinix Note و Zero و GT","new60",46,null,[["Infinix Note 10","mid60"],["Infinix Note 11","mid60"],["Infinix Note 12","mid60"],"Infinix Note 30","Infinix Note 30 Pro","Infinix Note 40","Infinix Note 40 Pro",["Infinix Note 50","pro120"],["Infinix Note 50 Pro","pro120"],"Infinix Zero 20","Infinix Zero 30","Infinix Zero 40",["Infinix GT 10 Pro","pro120"],["Infinix GT 20 Pro","pro120"],["Infinix GT 30 Pro","pro120"]]),
+    grp("Tecno Spark و Pop","mid60",46,null,[["Tecno Spark 7","old"],["Tecno Spark 8","old"],["Tecno Spark 9","old"],"Tecno Spark 10","Tecno Spark 10 Pro","Tecno Spark 20","Tecno Spark 20 Pro",["Tecno Spark 30","new60"],["Tecno Spark 30 Pro","new60"],["Tecno Spark 40","new60"],["Tecno Spark 40 Pro+","new60"],["Tecno Pop 7","old"],["Tecno Pop 8","old"],"Tecno Pop 9"]),
+    grp("Tecno Camon و Phantom و Pova","new60",46,null,[["Tecno Camon 16","mid60"],["Tecno Camon 17","mid60"],["Tecno Camon 18","mid60"],["Tecno Camon 19","mid60"],"Tecno Camon 20","Tecno Camon 20 Pro","Tecno Camon 30","Tecno Camon 30 Pro","Tecno Camon 40","Tecno Camon 40 Pro",["Tecno Phantom X","pro120"],["Tecno Phantom X2","pro120"],["Tecno Phantom X2 Pro","pro120"],["Tecno Pova 3","mid60"],"Tecno Pova 4","Tecno Pova 5","Tecno Pova 5 Pro","Tecno Pova 6","Tecno Pova 6 Pro","Tecno Pova 7"]),
+    grp("Itel","old",45,null,["Itel A60","Itel A70","Itel P40","Itel P55",["Itel S23","mid60"],["Itel S24","mid60"],["Itel S25","mid60"]])
+  ]},
+  {id:"huawei", name:"هواوي / هونر", def:"Honor X9b", groups:[
+    grp("Huawei Mate و P و Pura","pro120",45,null,[["Huawei Mate 20","mid60"],["Huawei Mate 20 Pro","mid60"],"Huawei Mate 30","Huawei Mate 30 Pro","Huawei Mate 40","Huawei Mate 40 Pro","Huawei Mate 50","Huawei Mate 50 Pro",["Huawei Mate 60","flag"],["Huawei Mate 60 Pro","flag"],["Huawei Mate 70","flag"],["Huawei Mate 70 Pro","flag"],["Huawei P30","mid60"],["Huawei P30 Pro","mid60"],"Huawei P40","Huawei P40 Pro","Huawei P50","Huawei P50 Pro",["Huawei P60","flag"],["Huawei P60 Pro","flag"],["Huawei Pura 70","flag"],["Huawei Pura 70 Pro","flag"],["Huawei Pura 70 Ultra","flag"],["Huawei Pura 80","flag"],["Huawei Pura 80 Pro","flag"]]),
+    grp("Huawei Nova و Y","mid60",46,null,["Huawei Nova 7","Huawei Nova 8","Huawei Nova 9",["Huawei Nova 10","new60"],["Huawei Nova 11","new60"],["Huawei Nova 12","new60"],["Huawei Nova 13","new60"],["Huawei Nova 14","new60"],["Huawei Y6","old"],["Huawei Y7","old"],["Huawei Y9","old"],"Huawei Y61","Huawei Y70","Huawei Y71","Huawei Y72","Huawei Y90"]),
+    grp("Honor Magic","pro120",45,null,["Honor Magic3","Honor Magic4","Honor Magic4 Pro","Honor Magic5","Honor Magic5 Pro",["Honor Magic6","flag"],["Honor Magic6 Pro","flag"],["Honor Magic7","flag"],["Honor Magic7 Pro","flag"],["Honor Magic8","flag"],["Honor Magic8 Pro","flag"],"Honor Magic V2","Honor Magic V3",["Honor Magic V5","flag"],"Honor Magic Flip"]),
+    grp("Honor — أرقام و X","new60",46,null,[["Honor 50","mid60"],["Honor 60","mid60"],"Honor 70","Honor 90","Honor 100","Honor 200","Honor 200 Pro","Honor 300","Honor 400","Honor 400 Pro",["Honor X6","old"],["Honor X7","old"],["Honor X8","mid60"],["Honor X8a","mid60"],"Honor X8b","Honor X9","Honor X9a","Honor X9b","Honor X9c",["Honor X9d","pro120"]]),
+    grp("تابلت هواوي وهونر","tab",52,null,["Huawei MatePad 10.4","Huawei MatePad 11","Huawei MatePad 11.5","Huawei MatePad 11.5S",["Huawei MatePad 12.2","tabPro"],["Huawei MatePad 13.2","tabPro",50],"Huawei MatePad SE","Honor Pad 8","Honor Pad 9","Honor Pad 10",["Honor MagicPad","tabPro"],["Honor MagicPad2","tabPro"]])
+  ]},
+  {id:"oneplus", name:"ون بلس", def:"OnePlus 12R", groups:[
+    grp("OnePlus — فلاجشيب","pro120",45,null,[["OnePlus 7","mid60"],["OnePlus 7 Pro","mid60"],["OnePlus 7T","mid60"],"OnePlus 8","OnePlus 8 Pro","OnePlus 8T","OnePlus 9","OnePlus 9 Pro",["OnePlus 9R","new60"],"OnePlus 10 Pro","OnePlus 10T","OnePlus 11",["OnePlus 11R","new60"],["OnePlus 12","flag"],["OnePlus 12R","pro120"],["OnePlus 13","flag"],["OnePlus 13R","pro120"],["OnePlus 13s","flag"],["OnePlus 15","flag"],"OnePlus Open"]),
+    grp("OnePlus Nord و Ace","new60",46,null,[["OnePlus Nord","mid60"],["OnePlus Nord 2","mid60"],"OnePlus Nord 2T","OnePlus Nord 3","OnePlus Nord 4","OnePlus Nord 5",["OnePlus Nord CE","mid60"],["OnePlus Nord CE2","mid60"],"OnePlus Nord CE3","OnePlus Nord CE4",["OnePlus Nord CE4 Lite","mid60"],"OnePlus Nord CE5",["OnePlus N10","mid60"],["OnePlus N20","mid60"],"OnePlus N30","OnePlus Ace","OnePlus Ace 2","OnePlus Ace 3",["OnePlus Ace 3 Pro","pro120"],["OnePlus Ace 5","pro120"],["OnePlus Ace 5 Pro","flag"]]),
+    grp("تابلت ون بلس","tabPro",52,null,["OnePlus Pad","OnePlus Pad 2","OnePlus Pad 3",["OnePlus Pad Go","tab"]])
+  ]},
+  {id:"pixel", name:"جوجل بكسل", def:"Pixel 8", groups:[
+    grp("Pixel — كل الإصدارات","pro120",45,null,[["Pixel 4","mid60"],["Pixel 4 XL","mid60"],["Pixel 4a","mid60"],["Pixel 5","mid60"],["Pixel 5a","mid60"],["Pixel 6","new60"],"Pixel 6 Pro",["Pixel 6a","mid60"],["Pixel 7","new60"],"Pixel 7 Pro",["Pixel 7a","new60"],"Pixel 8","Pixel 8 Pro",["Pixel 8a","new60"],["Pixel 9","flag"],["Pixel 9 Pro","flag"],["Pixel 9 Pro XL","flag"],["Pixel 9a","pro120"],["Pixel 10","flag"],["Pixel 10 Pro","flag"],["Pixel 10 Pro XL","flag"],["Pixel 10a","pro120"],"Pixel Fold",["Pixel 9 Pro Fold","flag"],["Pixel 10 Pro Fold","flag"]]),
+    grp("Pixel Tablet","tab",52,null,["Pixel Tablet"])
+  ]},
+  {id:"motorola", name:"موتورولا", def:"Moto G84", groups:[
+    grp("Motorola Edge","new60",46,null,[["Motorola Edge","mid60"],["Motorola Edge 20","mid60"],"Motorola Edge 20 Pro","Motorola Edge 30","Motorola Edge 30 Pro","Motorola Edge 40",["Motorola Edge 40 Pro","pro120"],"Motorola Edge 50","Motorola Edge 50 Pro","Motorola Edge 50 Fusion","Motorola Edge 50 Neo","Motorola Edge 60","Motorola Edge 60 Pro","Motorola Edge 60 Fusion"]),
+    grp("Moto G و E","mid60",46,null,[["Moto G10","old"],["Moto G20","old"],["Moto G30","old"],"Moto G31","Moto G32","Moto G34","Moto G42","Moto G52","Moto G54","Moto G62","Moto G64","Moto G72","Moto G73",["Moto G75","new60"],"Moto G82","Moto G84",["Moto G85","new60"],["Moto G86","new60"],["Moto G100","new60"],["Moto G200","pro120"],"Moto G Play","Moto G Power","Moto G Stylus",["Moto E7","old"],["Moto E13","old"],["Moto E14","old"],"Moto E15"]),
+    grp("Motorola Razr — قابل للطي","pro120",45,null,["Motorola Razr 40","Motorola Razr 40 Ultra","Motorola Razr 50",["Motorola Razr 50 Ultra","flag"],["Motorola Razr 60","flag"],["Motorola Razr 60 Ultra","flag"]]),
+    grp("تابلت موتورولا","tab",52,null,["Moto Tab G62","Moto Tab G70","Moto Tab G84"])
+  ]},
+  {id:"nothing", name:"نوثينج / CMF", def:"Nothing Phone 2a", groups:[
+    grp("Nothing و CMF","new60",46,null,["Nothing Phone 1",["Nothing Phone 2","pro120"],"Nothing Phone 2a","Nothing Phone 2a Plus",["Nothing Phone 3","flag"],"Nothing Phone 3a","Nothing Phone 3a Pro","CMF Phone 1","CMF Phone 2 Pro"])
+  ]},
+  {id:"sony", name:"سوني إكسبيريا", def:"Xperia 1 V", groups:[
+    grp("Xperia 1 و 5 — فلاجشيب","pro120",44,null,[["Xperia 1","mid60"],["Xperia 1 II","new60"],"Xperia 1 III","Xperia 1 IV","Xperia 1 V",["Xperia 1 VI","flag"],["Xperia 1 VII","flag"],["Xperia 5","mid60"],["Xperia 5 II","new60"],"Xperia 5 III","Xperia 5 IV","Xperia 5 V","Xperia Pro-I"]),
+    grp("Xperia 10 — متوسط","mid60",45,null,["Xperia 10","Xperia 10 II","Xperia 10 III","Xperia 10 IV","Xperia 10 V",["Xperia 10 VI","new60"],["Xperia 10 VII","new60"]])
+  ]},
+  {id:"asus", name:"أسوس — ROG و Zenfone", def:"ROG Phone 8", groups:[
+    grp("ROG Phone — ألعاب","pro120",46,null,["ROG Phone 3","ROG Phone 5","ROG Phone 5s","ROG Phone 6","ROG Phone 6 Pro","ROG Phone 7","ROG Phone 7 Ultimate",["ROG Phone 8","flag"],["ROG Phone 8 Pro","flag"],["ROG Phone 9","flag"],["ROG Phone 9 Pro","flag"]]),
+    grp("Zenfone","pro120",44,null,[["Zenfone 8","new60"],"Zenfone 9","Zenfone 10",["Zenfone 11 Ultra","flag"],["Zenfone 12 Ultra","flag"]])
+  ]},
+  {id:"nokia", name:"نوكيا / HMD", def:"Nokia G42", groups:[
+    grp("Nokia و HMD","mid60",46,null,[["Nokia G10","old"],["Nokia G11","old"],["Nokia G20","old"],"Nokia G21","Nokia G22","Nokia G42","Nokia G50","Nokia G60","Nokia X10","Nokia X20",["Nokia X30","new60"],["Nokia C10","old"],["Nokia C20","old"],["Nokia C21","old"],"Nokia C22","Nokia C32","Nokia XR20","Nokia XR21",["HMD Skyline","new60"],["HMD Pulse","old"],"HMD Fusion"]),
+    grp("تابلت نوكيا","tabOld",52,null,["Nokia T10","Nokia T20",["Nokia T21","tab"]])
+  ]},
+  {id:"lenovo", name:"لينوفو", def:"Lenovo Tab P11", groups:[
+    grp("Lenovo — هواتف ألعاب","pro120",46,null,["Legion Phone Duel","Legion Phone 2","Lenovo Y70","Lenovo Y90"]),
+    grp("تابلت لينوفو","tab",52,null,[["Lenovo Tab M8","tabOld"],["Lenovo Tab M9","tabOld"],"Lenovo Tab M10","Lenovo Tab M11","Lenovo Tab P11","Lenovo Tab P11 Pro","Lenovo Tab P12",["Legion Tab","tabPro"],["Idea Tab Pro","tabPro"]])
+  ]},
+  {id:"other", name:"شركة ثانية / حسب الرام", def:"أندرويد 4GB رام", groups:[
+    grp("حسب رام الهاتف","mid60",46,null,[["أندرويد 2GB رام","old",45,"هاتف ضعيف — جرافيك ناعم Smooth"],["أندرويد 3GB رام","old",45,"هاتف اقتصادي"],["أندرويد 4GB رام","mid60",46,"فئة متوسطة"],["أندرويد 6GB رام","new60",47,"فئة متوسطة قوية"],["أندرويد 8GB رام","pro120",47,"هاتف قوي"],["أندرويد 12GB رام وأكثر","flag",47,"فلاجشيب / هاتف ألعاب"]]),
+    grp("تابلت عام","tab",52,null,[["تابلت أندرويد اقتصادي","tabOld",54],["تابلت أندرويد متوسط","tab",52],["تابلت أندرويد قوي 120Hz","tabPro",50]])
+  ]}
   ];
 
   var STYLES = [
@@ -461,7 +531,7 @@
   ];
 
   var state = {
-    platform:"iphone", phone:null, style:STYLES[1], finger:FINGERS[1],
+    phone:null, style:STYLES[1], finger:FINGERS[1],
     weapon:null, manual:[0,0,0,0,0,0], wClass:"الكل", hudF:3, fix:FIXES[0]
   };
 
@@ -483,55 +553,87 @@
     return out;
   }
 
-  /* --- phone pickers --- */
-  var iphoneSel = $("iphoneSel"), flatIphones = [];
-  IPHONES.forEach(function(group){
-    var og = document.createElement("optgroup"); og.label = group[0];
-    group[1].forEach(function(p){
-      var o = document.createElement("option");
-      o.value = flatIphones.length; o.textContent = p.name + " — " + p.note;
-      og.appendChild(o); flatIphones.push(p);
+  /* --- company + model pickers --- */
+  var brandSel = $("brandSel"), modelSel = $("modelSel"), modelSearch = $("modelSearch");
+  var ALL = [];
+  BRANDS.forEach(function(b){
+    var o = document.createElement("option");
+    o.value = b.id; o.textContent = b.name;
+    brandSel.appendChild(o);
+    b.flat = [];
+    b.groups.forEach(function(g){
+      g[1].forEach(function(p){
+        p.brand = b.name; p.brandId = b.id; p.isApple = !!b.apple; p.group = g[0];
+        p.idx = ALL.length; ALL.push(p); b.flat.push(p);
+      });
     });
-    iphoneSel.appendChild(og);
-  });
-  iphoneSel.value = flatIphones.findIndex(function(p){ return p.name === "iPhone 13"; });
-  state.phone = flatIphones[iphoneSel.value];
-
-  var ramOpts = $("ramOpts");
-  ANDROID.forEach(function(p, idx){
-    var b = document.createElement("button");
-    b.className = "opt";
-    b.textContent = p.name.indexOf("آيباد") === 0 ? "آيباد / تابلت" : p.name.replace("أندرويد ","");
-    b.setAttribute("aria-pressed", idx === 2 ? "true" : "false");
-    b.addEventListener("click", function(){
-      Array.prototype.forEach.call(ramOpts.children, function(c){ c.setAttribute("aria-pressed","false"); });
-      b.setAttribute("aria-pressed","true");
-      state.phone = p; state.manual = [0,0,0,0,0,0]; render();
-    });
-    ramOpts.appendChild(b);
   });
 
-  function setPlatform(p){
-    state.platform = p;
-    $("tabIphone").setAttribute("aria-pressed", p === "iphone" ? "true" : "false");
-    $("tabAndroid").setAttribute("aria-pressed", p === "android" ? "true" : "false");
-    $("iphoneBox").hidden = p !== "iphone";
-    $("androidBox").hidden = p !== "android";
-    if (p === "iphone") state.phone = flatIphones[iphoneSel.value];
-    else {
-      var idx = 2;
-      Array.prototype.forEach.call(ramOpts.children, function(c,i){ if (c.getAttribute("aria-pressed") === "true") idx = i; });
-      state.phone = ANDROID[idx];
+  function dpiFor(p){
+    if (p.isApple || p.tier.indexOf("tab") === 0) return null;
+    return {old:"440–480", mid60:"460–500", new60:"480–540",
+            pro120:"الافتراضي أو 500–560", flag:"خله على الافتراضي"}[p.tier];
+  }
+
+  function fillModels(){
+    var q = modelSearch.value.trim().toLowerCase();
+    modelSel.innerHTML = "";
+    var shown = 0;
+    function addGroup(label, phones){
+      if (!phones.length) return;
+      var og = document.createElement("optgroup"); og.label = label;
+      phones.forEach(function(p){
+        var o = document.createElement("option");
+        o.value = p.idx;
+        o.textContent = (q ? p.brand.split(" — ")[0] + " " : "") + p.name + " — " + p.note;
+        og.appendChild(o); shown++;
+      });
+      modelSel.appendChild(og);
     }
-    state.manual = [0,0,0,0,0,0];
+    if (q){
+      BRANDS.forEach(function(b){
+        addGroup(b.name, b.flat.filter(function(p){
+          return (p.name + " " + p.brand + " " + p.group).toLowerCase().indexOf(q) !== -1;
+        }));
+      });
+      if (!shown){
+        var o = document.createElement("option");
+        o.value = ""; o.textContent = "ما لقينا موديل بهذا الاسم — امسح البحث واختر من القائمة";
+        modelSel.appendChild(o);
+      }
+    } else {
+      var b = BRANDS.filter(function(x){ return x.id === brandSel.value; })[0];
+      b.groups.forEach(function(g){ addGroup(g[0], g[1]); });
+    }
+    if (state.phone && modelSel.querySelector('option[value="' + state.phone.idx + '"]')){
+      modelSel.value = state.phone.idx;
+    }
+    $("modelCount").textContent = q
+      ? "لقينا " + shown + " موديل يطابق بحثك من كل الشركات."
+      : "عندنا " + ALL.length + " موديل من " + (BRANDS.length - 1) + " شركة — هواتف وآيبادات وتابلتات بكل إصداراتها، وإذا شركتك مو موجودة اختر «شركة ثانية / حسب الرام».";
+  }
+
+  function pickPhone(p){
+    state.phone = p; state.manual = [0,0,0,0,0,0];
+    if (brandSel.value !== p.brandId) brandSel.value = p.brandId;
     render();
   }
-  $("tabIphone").addEventListener("click", function(){ setPlatform("iphone"); });
-  $("tabAndroid").addEventListener("click", function(){ setPlatform("android"); });
-  iphoneSel.addEventListener("change", function(){
-    state.phone = flatIphones[iphoneSel.value]; state.manual = [0,0,0,0,0,0]; render();
+  brandSel.addEventListener("change", function(){
+    modelSearch.value = "";
+    var b = BRANDS.filter(function(x){ return x.id === brandSel.value; })[0];
+    var def = b.flat.filter(function(p){ return p.name === b.def; })[0] || b.flat[0];
+    state.phone = def; state.manual = [0,0,0,0,0,0];
+    fillModels(); render();
   });
-  $("brandSel").addEventListener("change", render);
+  modelSearch.addEventListener("input", fillModels);
+  modelSel.addEventListener("change", function(){
+    if (modelSel.value === "") return;
+    pickPhone(ALL[+modelSel.value]);
+    fillModels();
+  });
+
+  state.phone = ALL.filter(function(p){ return p.name === "iPhone 13"; })[0];
+  fillModels();
 
   /* --- style / finger pickers --- */
   function buildOpts(el, items, current, onPick, withDesc){
@@ -590,7 +692,7 @@
 
   $("copyNums").addEventListener("click", function(){
     var nums = compute(true);
-    var lines = ["حساسية فري فاير — " + state.phone.name + " — أسلوب: " + state.style.name +
+    var lines = ["حساسية فري فاير — " + state.phone.brand + " " + state.phone.name + " — أسلوب: " + state.style.name +
                  (state.weapon ? " — سلاح: " + state.weapon.name : "")];
     LABELS.forEach(function(lab, i){ lines.push(lab[0] + ": " + nums[i]); });
     lines.push("حجم زر الضرب: " + state.phone.fire + "%");
@@ -718,16 +820,16 @@
       $("val" + i).textContent = v;
       $("bar" + i).style.width = (v / 2) + "%";
     });
-    var brand = state.platform === "android" ? " " + $("brandSel").value : "";
     $("resultFor").textContent =
-      state.phone.name + brand + " · " + state.phone.note +
+      state.phone.brand + " " + state.phone.name + " · " + state.phone.note +
       " · أسلوب: " + state.style.name +
       " · إصبع: " + state.finger.name +
       (state.weapon ? " · سلاح: " + state.weapon.name : " · بدون سلاح محدد (اضغط سلاح تحت)") +
       " · مقياس 0–200";
     var ex = '<div class="extra">حجم زر الضرب <b class="num">' + state.phone.fire + '%</b></div>';
-    if (state.phone.dpi) ex += '<div class="extra">DPI مقترح (اختياري) <b class="num">' + state.phone.dpi + "</b></div>";
-    else if (state.platform === "iphone") ex += '<div class="extra">الآيفون ما فيه DPI — الأرقام وزر الضرب يكفون</div>';
+    var dpi = dpiFor(state.phone);
+    if (dpi) ex += '<div class="extra">DPI مقترح (اختياري) <b class="num">' + dpi + "</b></div>";
+    else if (state.phone.isApple) ex += '<div class="extra">الآيفون والآيباد ما فيهما DPI — الأرقام وزر الضرب يكفون</div>';
     ex += '<div class="extra">قائمة الحساسية في اللعبة: <b>افتراضي</b></div>';
     $("extras").innerHTML = ex;
     renderWeapons();
