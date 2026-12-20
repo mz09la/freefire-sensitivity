@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>بطاقة ولاء الكافيه ☕</title>
+<meta name="description" content="بطاقة ولاء الكافيه الإلكترونية — ستة أختام ومكافأتك علينا">
+<meta property="og:title" content="بطاقة ولاء الكافيه ☕">
+<meta property="og:description" content="اجمع ستة أختام وخذلك مكافأتك">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--green:#12383D;--cream:#F2E7D3;--brown:#A66A4E;--white:#fff}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;font-family:Cairo,system-ui,sans-serif;background:radial-gradient(120% 90% at 50% 0%,#1b4a50 0%,var(--green) 55%,#0c282c 100%);color:var(--cream);min-height:100dvh}
+.wrap{max-width:480px;margin:0 auto;padding:28px 18px 48px}
+.brand{text-align:center;margin:10px 0 22px}
+.cup{font-size:52px;line-height:1}
+.brand h1{margin:8px 0 2px;font-size:30px;font-weight:900;color:var(--cream)}
+.brand p{margin:0;color:#cdbfa5;font-weight:600}
+.card{background:linear-gradient(150deg,#fdf8ec,#f2e7d3 60%,#e7d7b8);color:var(--green);border-radius:26px;padding:24px 22px;box-shadow:0 24px 50px rgba(0,0,0,.35);position:relative;overflow:hidden}
+.card:before{content:"☕";position:absolute;left:-14px;bottom:-30px;font-size:130px;opacity:.07;transform:rotate(-14deg)}
+.card .cafe{font-weight:900;font-size:20px}
+.card .member{color:#5b4a35;font-weight:700;margin-top:2px}
+.stamps{display:grid;grid-template-columns:repeat(6,1fr);gap:10px;margin:22px 0 14px;position:relative}
+.stamp{aspect-ratio:1;border-radius:50%;border:2.5px dashed #b7a582;display:flex;align-items:center;justify-content:center;font-size:22px;color:transparent;background:rgba(255,255,255,.45);transition:all .35s}
+.stamp.on{border-style:solid;border-color:var(--brown);background:var(--brown);color:#fff;transform:scale(1.06);box-shadow:0 8px 18px rgba(166,106,78,.45)}
+.remain{text-align:center;font-weight:800;font-size:17px}
+.reward{text-align:center;color:#6d5138;font-weight:700;margin-top:4px}
+.done{background:var(--green);color:var(--cream);border-radius:16px;padding:14px;text-align:center;font-weight:900;margin-top:16px;position:relative}
+.panel{background:rgba(255,255,255,.06);border:1px solid rgba(242,231,211,.18);border-radius:22px;padding:20px;margin-top:18px;backdrop-filter:blur(6px)}
+.panel h2{margin:0 0 6px;font-size:19px}
+.panel p{margin:0 0 14px;color:#d8cbb0;font-weight:600;line-height:1.7}
+label{display:block;font-weight:800;margin:12px 0 6px}
+input{width:100%;padding:14px;border-radius:14px;border:1.5px solid rgba(242,231,211,.3);background:rgba(0,0,0,.22);color:#fff;font-family:inherit;font-size:17px;font-weight:700;outline:none}
+input:focus{border-color:var(--brown)}
+input::placeholder{color:#9db3ae}
+button{width:100%;margin-top:16px;padding:15px;border:0;border-radius:14px;background:var(--brown);color:#fff;font-family:inherit;font-size:17px;font-weight:900;cursor:pointer;transition:transform .15s,opacity .15s}
+button:active{transform:scale(.98)}
+button.ghost{background:transparent;border:1.5px solid rgba(242,231,211,.35);color:var(--cream)}
+.msg{min-height:24px;text-align:center;font-weight:800;margin-top:12px;color:#ffd9a8}
+.history{list-style:none;margin:0;padding:0}
+.history li{display:flex;justify-content:space-between;gap:10px;padding:10px 2px;border-bottom:1px solid rgba(242,231,211,.14);font-weight:700;color:#e6dbc4}
+.history li:last-child{border-bottom:0}
+.empty{color:#b9c6c0;font-weight:600;text-align:center;padding:8px 0}
+.foot{text-align:center;color:#8fa8a2;font-weight:600;margin-top:22px;font-size:14px;line-height:1.8}
+.hidden{display:none!important}
+.pin{letter-spacing:8px;text-align:center;font-size:24px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="brand"><div class="cup">☕</div><h1>بطاقة ولاء الكافيه</h1><p>ستة أختام… ومكافأتك علينا</p></div>
+
+  <section id="join" class="panel hidden">
+    <h2>أهلًا فيك 👋</h2>
+    <p>سجّل اسمك ورقم هاتفك وبتطلع بطاقتك على طول، وأختامك تبدأ من صفر.</p>
+    <label for="name">اسمك</label>
+    <input id="name" autocomplete="name" placeholder="اكتب اسمك">
+    <label for="phone">رقم هاتفك</label>
+    <input id="phone" inputmode="tel" autocomplete="tel" placeholder="9xxxxxxx" dir="ltr" style="text-align:right">
+    <button id="joinBtn">أنشئ بطاقتي</button>
+    <div class="msg" id="joinMsg"></div>
+  </section>
+
+  <section id="cardBox" class="hidden">
+    <div class="card">
+      <div class="cafe">☕ بطاقة الولاء</div>
+      <div class="member" id="memberLine"></div>
+      <div class="stamps" id="stamps"></div>
+      <div class="remain" id="remain"></div>
+      <div class="reward">المكافأة عند إكمال البطاقة: قهوة مجانًا 🎁</div>
+      <div class="done hidden" id="doneBox">🎉 مبروك! بطاقتك مكتملة ومكافأتك جاهزة عند الكاونتر</div>
+    </div>
+
+    <div class="panel">
+      <h2>عند الكاونتر</h2>
+      <p>عطِ الموظف جوالك، وهو يحط رمز الموظف عشان يسويلك الختم. أنت ما تقدر تضيف ختم بنفسك.</p>
+      <label for="pin">رمز الموظف</label>
+      <input id="pin" class="pin" inputmode="numeric" autocomplete="off" maxlength="4" placeholder="••••" dir="ltr">
+      <button id="stampBtn">إضافة ختم</button>
+      <button id="redeemBtn" class="ghost hidden">استبدال المكافأة وبدء بطاقة جديدة</button>
+      <div class="msg" id="pinMsg"></div>
+    </div>
+
+    <div class="panel">
+      <h2>سجل أختامي</h2>
+      <ul class="history" id="history"></ul>
+      <div class="empty" id="historyEmpty">ما عندك أختام بعد — أول قهوة تبدأ البطاقة ☕</div>
+    </div>
+  </section>
+
+  <div class="foot">بطاقتك محفوظة في جوالك هذا، افتح الرابط نفسه كل مرة تجينا فيها.</div>
+</div>
+<script>
+const KEY="cafe-loyalty-card-v1";
+// بصمة رمز الموظف (SHA-256) — الرمز نفسه ما هو مكتوب في الصفحة
+const STAFF_HASH="7db926c9ac2fbebe819694b1d7930d30e10a56000d5de40ffbf2b40c8d3fbfce";
+const $=id=>document.getElementById(id);
+let card=null;
+try{card=JSON.parse(localStorage.getItem(KEY))}catch(e){}
+if(!card||typeof card.stamps!=="number")card=null;
+function save(){localStorage.setItem(KEY,JSON.stringify(card))}
+async function sha(t){const b=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(t));return[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,"0")).join("")}
+let tries=0,lockUntil=0;
+async function checkPin(){
+  if(Date.now()<lockUntil){$("pinMsg").textContent="محاولات كثيرة، انتظر شوي وحاول مرة ثانية";return false}
+  const ok=(await sha($("pin").value.trim()))===STAFF_HASH;
+  $("pin").value="";
+  if(!ok){tries++;if(tries>=5){lockUntil=Date.now()+60000;tries=0}$("pinMsg").textContent="الرمز غلط ❌";return false}
+  tries=0;return true;
+}
+function render(){
+  $("join").classList.toggle("hidden",!!card);
+  $("cardBox").classList.toggle("hidden",!card);
+  if(!card)return;
+  $("memberLine").textContent=card.name+" • عضوية "+card.member;
+  $("stamps").innerHTML=Array.from({length:6},(_,i)=>'<div class="stamp'+(i<card.stamps?" on":"")+'">☕</div>').join("");
+  const left=6-card.stamps;
+  $("remain").textContent=left>0?("باقي لك "+left+(left===1?" ختم واحد":" أختام")+" على المكافأة"):"بطاقتك مكتملة 🎉";
+  $("doneBox").classList.toggle("hidden",card.stamps<6);
+  $("stampBtn").classList.toggle("hidden",card.stamps>=6);
+  $("redeemBtn").classList.toggle("hidden",card.stamps<6);
+  const h=card.history||[];
+  $("historyEmpty").classList.toggle("hidden",h.length>0);
+  $("history").innerHTML=h.slice().reverse().map(x=>"<li><span>"+x.label+"</span><span>"+x.when+"</span></li>").join("");
+}
+$("joinBtn").onclick=()=>{
+  const name=$("name").value.trim(),phone=$("phone").value.replace(/\D/g,"");
+  if(name.length<2){$("joinMsg").textContent="اكتب اسمك أولًا";return}
+  if(phone.length<8){$("joinMsg").textContent="اكتب رقم هاتف صحيح";return}
+  card={name,phone,member:"C-"+phone.slice(-4),stamps:0,history:[]};
+  save();render();
+};
+$("stampBtn").onclick=async()=>{
+  if(!card||card.stamps>=6)return;
+  if(!await checkPin())return;
+  card.stamps++;
+  card.history.push({label:"ختم رقم "+card.stamps+" ☕",when:new Date().toLocaleDateString("ar-OM")});
+  save();render();
+  $("pinMsg").textContent=card.stamps>=6?"🎉 اكتملت البطاقة! المكافأة جاهزة":"تمت إضافة الختم ✅ باقي "+(6-card.stamps);
+};
+$("redeemBtn").onclick=async()=>{
+  if(!card||card.stamps<6)return;
+  if(!await checkPin())return;
+  card.history.push({label:"استبدال المكافأة 🎁",when:new Date().toLocaleDateString("ar-OM")});
+  card.stamps=0;save();render();
+  $("pinMsg").textContent="تم الاستبدال ✅ بدأت بطاقة جديدة من صفر";
+};
+render();
+</script>
+</body>
+</html>
